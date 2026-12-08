@@ -327,9 +327,7 @@ const ADMIN_EMAILS = ['freshhearth2026@gmail.com', 'uffanmanzoor786@gmail.com'];
 const ADMIN_EMAIL = ADMIN_EMAILS[0];
 const SUPABASE_URL = 'https://okqkanavppckvpvenkiz.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9rcWthbmF2cHBja3ZwdmVua2l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4NjQwMzgsImV4cCI6MjA5MDQ0MDAzOH0.cr9ObqLW6fQIp3YIxJ2muT2RKqxWZlZlJn6c5okRKXI';
-const IS_RECOVERY = /type=recovery/.test(location.hash);
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-sb.auth.onAuthStateChange(function(ev){ if (ev === 'PASSWORD_RECOVERY') showSetPw(); });
 let allOrders = [], currentTab = 'all', soundEnabled = true, notifTimer = null;
 
 async function doAdminLogin() {
@@ -361,7 +359,7 @@ async function forgotPw() {
   const email = resolveUser(document.getElementById('adminEmail').value);
   const m = document.getElementById('resetMsg'); m.style.display = '';
   if (!email) { m.style.color = 'var(--red)'; m.textContent = 'Type your email above first.'; return; }
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: (/freshhearth\.ie$/.test(location.hostname) ? 'https://freshhearth.ie' : location.origin) + '/admin.html' });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
   m.style.color = error ? 'var(--red)' : 'var(--green)';
   m.textContent = error ? error.message : 'Reset link sent. Check your email.';
 }
@@ -371,32 +369,7 @@ async function doSignOut() {
   document.getElementById('loginScreen').style.display = 'flex';
 }
 
-function showSetPw() {
-  const card = document.querySelector('#loginScreen .login-card');
-  if (!card || card.getAttribute('data-setpw')) return;
-  card.setAttribute('data-setpw', '1');
-  document.getElementById('loginScreen').style.display = 'flex';
-  document.getElementById('app').style.display = 'none';
-  card.innerHTML = '<div class="login-logo">🔑</div><div class="login-title">Set a new password</div><div class="login-sub">Choose a password for the owner login</div>'
-    + '<div class="login-error" id="spErr"></div>'
-    + '<div class="login-field"><label>New password</label><input type="password" id="spPw1" placeholder="at least 8 characters" autocomplete="new-password"></div>'
-    + '<div class="login-field"><label>Repeat password</label><input type="password" id="spPw2" placeholder="repeat it" autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doSetPw()"></div>'
-    + '<button class="login-btn" id="spBtn" onclick="doSetPw()">Save password</button>';
-}
-async function doSetPw() {
-  const a = document.getElementById('spPw1').value, b = document.getElementById('spPw2').value, err = document.getElementById('spErr');
-  err.style.display = '';
-  if (a.length < 8) { err.textContent = 'Use at least 8 characters.'; return; }
-  if (a !== b) { err.textContent = 'The two passwords do not match.'; return; }
-  const btn = document.getElementById('spBtn'); btn.disabled = true; btn.textContent = 'Saving...';
-  const { error } = await sb.auth.updateUser({ password: a });
-  btn.disabled = false; btn.textContent = 'Save password';
-  if (error) { err.textContent = error.message; return; }
-  history.replaceState(null, '', location.pathname);
-  location.reload();
-}
 async function checkSession() {
-  if (IS_RECOVERY) { showSetPw(); return; }
   const { data } = await sb.auth.getSession();
   if (data.session && ADMIN_EMAILS.indexOf((data.session.user.email||'').toLowerCase()) >= 0) startDashboard();
 }
