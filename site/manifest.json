@@ -1,7 +1,7 @@
 {
-  "name": "FreshHearth Bakery",
+  "name": "FreshHearth",
   "short_name": "FreshHearth",
-  "description": "Order fresh artisan patties online in Ireland",
+  "description": "Order fresh patties, biryani, curries and desserts online in Ireland",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#2C1810",
