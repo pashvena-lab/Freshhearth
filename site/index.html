@@ -1358,6 +1358,16 @@ body.dark .po-card{background:#1E1408}
 }
 body.dark .cine{filter:none}
 .c-cta-m,.c-next-m{display:none}
+.stock{position:absolute;z-index:25;display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .8rem;border-radius:50px;font-size:.7rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);pointer-events:none;white-space:nowrap}
+.stock i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+.stock.so{background:rgba(160,20,20,.85);border-color:rgba(255,255,255,.35)}
+.stock.so i{background:#fff;box-shadow:none}
+.stock.s-hero{right:4%;bottom:6%}
+.stock.s-card{right:12px;bottom:4px;font-size:.62rem;padding:.3rem .65rem}
+.product-card.pcx.soldout{opacity:1!important;filter:none!important}
+.product-card.pcx.soldout .pc-art>*:not(.stock){filter:grayscale(.75);opacity:.7}
+.c-cta:disabled,.cp-add:disabled,.cz-add:disabled{background:#8a8a8a!important;color:#fff!important;cursor:not-allowed;box-shadow:none}
+@media(max-width:899px){.stock.s-hero{right:auto;left:4%;bottom:4%}}
 @media(max-width:899px){
   .cine-panel{display:none}
   .c-next-m{display:flex;align-items:center;position:absolute;right:-4px;top:50%;z-index:30;transform:translateY(-50%);height:46px;padding:0 .55rem 0 .7rem;border:1.5px solid rgba(255,255,255,.5);border-radius:24px 0 0 24px;background:var(--c2,#3a1a08);box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer;animation:nxPop 1.6s ease-in-out infinite}
@@ -2052,7 +2062,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v16</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v17</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2455,7 +2465,7 @@ function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g, m=>({'&':'&amp;
 function mapProduct(r){
   const st = catStyle(r.category);
   return { id:r.id, category:(r.category==='mutton'?'chicken':r.category), name:r.name, desc:r.description||'', basePrice:Number(r.base_price)||0, priceHalf:(r.price_half==null?null:Number(r.price_half)), priceFull:(r.price_full==null?null:Number(r.price_full)),
-    badge:r.badge||'', ingredients:r.ingredients||'', allergens:r.allergens||'', emoji:r.emoji||st.emoji, photo:r.photo||null, video:r.video_url||((/butter/i.test(r.name||'')&&!r.photo)?'videos/butter-chicken-pour.mp4':null), available:r.available!==false,
+    badge:r.badge||'', ingredients:r.ingredients||'', allergens:r.allergens||'', emoji:r.emoji||st.emoji, photo:r.photo||null, video:r.video_url||((/butter/i.test(r.name||'')&&!r.photo)?'videos/butter-chicken-pour.mp4':null), available:r.available!==false, hidden:!!r.hidden,
     bg:st.bg, accent:st.accent, theme:st.theme };
 }
 const SIZE_MULT = {half:0.6, full:1, large:1.3};
@@ -2701,7 +2711,11 @@ function cineArt(p,u,mode){
 }
 
 let CINE={i:0,size:'full',qty:1,tags:[],gift:'',auto:true,dir:0};
-function cineList(){ const a=PRODUCTS.filter(function(p){return p.available!==false;}); return a.length?a:PRODUCTS; }
+function stockPill(p,where){
+  var so=p.available===false;
+  return '<span class="stock '+where+(so?' so':' ok')+'"><i></i>'+(so?'Sold out':'Available')+'</span>';
+}
+function cineList(){ return PRODUCTS; }
 function cineProduct(){ const L=cineList(); return L[Math.max(0,Math.min(CINE.i,L.length-1))]; }
 function cineRefresh(){ const L=cineList(); if(!L.length) return; if(CINE.i>=L.length) CINE.i=0; cineRender(0); }
 function cineGo(d,manual){
@@ -2726,6 +2740,7 @@ function cineRender(dir){
 ;
   var cm=document.getElementById('cCtaM'); if(cm) cm.innerHTML='<button class="c-cta" '+(p.available===false?'disabled':'onclick="openCustomise('+p.id+')"')+'>'+(p.available===false?'Sold out':'Add to cart 🛒')+'</button>';
   document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>'
+    +stockPill(p,'s-hero')
     +'<button class="c-next-m" onclick="cineGo(1,true)" aria-label="Swipe for more dishes"><em>Swipe<br>for more</em><span>›</span><span>›</span></button>';
   cinePanel();
   setTimeout(observeMedia,0);
@@ -2744,7 +2759,7 @@ function cinePanel(){
     +'<div class="cp-lab">Extras</div><div class="cp-chips tags">'+CZ_TAGS.map(function(t){const on=CINE.tags.indexOf(t)>=0;return '<button class="'+(on?'on':'')+'" onclick="cineTag(\''+t+'\')">'+(on?'✓ ':'')+t+'</button>';}).join('')+'</div>'
     +(CINE.tags.indexOf('Gift message')>=0?'<input class="cp-input" maxlength="120" placeholder="Your gift message" value="'+esc(CINE.gift)+'" oninput="CINE.gift=this.value">':'')
     +'<div class="cp-total"><small>Total</small><b>€'+total.toFixed(2)+'</b></div>'
-    +'<button class="cp-add" onclick="cineAdd()">Add to cart <span>🛒</span></button>'
+    +(p.available===false?'<button class="cp-add" disabled>Sold out</button>':'<button class="cp-add" onclick="cineAdd()">Add to cart <span>🛒</span></button>')
     +'<button class="cp-more" onclick="openCustomise('+p.id+')">Ingredients &amp; allergy info</button>';
 }
 function cineTag(t){ const i=CINE.tags.indexOf(t); if(i>=0) CINE.tags.splice(i,1); else CINE.tags.push(t); cinePanel(); }
@@ -2784,7 +2799,7 @@ function productCard(p){
   return '<div class="product-card pcx'+(avail?'':' soldout')+'" style="--c1:'+pal.c1+';--c2:'+pal.c2+';--ac:'+pal.ac+'">'
     +(function(){var g=ghostName(p.name);return '<div class="pc-ghost" style="white-space:pre;line-height:.92;font-size:'+Math.min(86,Math.floor(300/(g.n*0.5)))+'px">'+esc(g.text)+'</div>';})()
     +(p.badge?'<span class="pc-badge">'+esc(p.badge)+'</span>':'')
-    +'<div class="pc-art" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+'</div>'
+    +'<div class="pc-art" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+stockPill(p,'s-card')+'</div>'
     +'<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div>'
     +'<div class="pc-desc">'+esc(p.desc)+'</div>'+rate
     +'<div class="pc-foot"><div class="pc-price"><small>'+priceTag(p,false)+'</small>€'+shownPrice(p).toFixed(2)+'</div><div class="pc-btns" id="pcb'+p.id+'">'+btns+'</div></div></div></div>';
@@ -2826,7 +2841,7 @@ async function loadProducts(){
   try{
     const {data,error} = await sb.from('products').select('*').order('sort').order('id');
     if(error) throw error;
-    PRODUCTS = data.map(mapProduct);
+    PRODUCTS = data.map(mapProduct).filter(function(p){return !p.hidden;});
   }catch(e){ console.log('products load failed, using built-in menu', e); }
   renderCatPills(); renderProducts(); renderFooterCats();
 }
@@ -2972,7 +2987,7 @@ function renderCustomise(){
         +'<textarea class="cz-input" rows="2" placeholder="Anything else? Allergies, how you like it…" oninput="customise.note=this.value">'+esc(customise.note)+'</textarea></div>'
     +'</div>'
     +'<div class="cz-bar"><div class="cz-total"><small>Item total</small><b>€'+linePrice.toFixed(2)+'</b></div>'
-    +'<button class="cz-add" onclick="addToCart()">Add to cart <span>🛒</span></button></div>';
+    +(p.available===false?'<button class="cz-add" disabled>Sold out</button></div>':'<button class="cz-add" onclick="addToCart()">Add to cart <span>🛒</span></button></div>');
   if(modal) modal.scrollTop = keep;
 }
 
@@ -2984,6 +2999,7 @@ function setQty(n){if(n<1)return;customise.qty=n;renderCustomise();}
 // ══════════════════════════════════════════════
 function addToCart(){
   const p = currentProduct;
+  if(!p || p.available===false){ showToast('Sorry, this one is sold out'); return; }
   if(sizeKeys(p).indexOf(customise.size)<0) customise.size=defSize(p);
   const unit = priceFor(p,customise.size), sz = sizeName(p,customise.size), nt = czNote();
   const same = cart.find(function(i){ return i.productId===p.id && i.size===sz && (i.note||'')===(nt||''); });

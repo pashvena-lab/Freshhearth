@@ -188,6 +188,9 @@ input,select{font-family:inherit}
 .portrow .ptick{display:flex;gap:.5rem;align-items:center;min-width:92px;font-weight:700;text-transform:none;font-size:1rem;color:var(--text)}
 .portrow .ptick input{width:22px;height:22px;accent-color:var(--gold)}
 .portrow input[type=number]{flex:1;min-width:0}
+.ptag{display:inline-block;font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:20px;margin-top:.25rem}
+.ptag.ok{background:rgba(34,197,94,.15);color:var(--green)}.ptag.so{background:rgba(239,68,68,.15);color:var(--red)}
+.ptag.vis{background:var(--surface3);color:var(--text-md)}.ptag.hid{background:rgba(245,166,35,.18);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -239,7 +242,7 @@ input,select{font-family:inherit}
   </div>
 
   <div class="main">
-    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v16</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
+    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v17</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
     <div id="page-products" style="display:none">
       <div class="topbar"><div class="page-title">Products</div>
         <div class="topbar-right"><div class="live-badge"><div class="live-dot"></div>Live on shop</div><a class="refresh-btn" href="index.html" target="_blank" style="text-decoration:none">View shop ↗</a></div></div>
@@ -665,10 +668,11 @@ function renderProducts() {
   const el = document.getElementById('plist');
   if (!PRODS.length) { el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🥟</div><div>No products yet. Tap “Add product”.</div></div>'; return; }
   el.innerHTML = PRODS.map(p =>
-    '<div class="prow' + (p.available ? '' : ' off') + '"><div class="pthumb">' + pthumb(p) + '</div>' +
-    '<div class="pinfo"><h4>' + esc(p.name) + '</h4><small>' + esc(p.category) + ' · ' + priceLine(p) + (p.badge ? ' · ' + esc(p.badge) : '') + '</small><br><small style="color:' + (p.available ? 'var(--green)' : 'var(--red)') + '">' + (p.available ? '● On sale' : '● Sold out / hidden from ordering') + '</small></div>' +
+    '<div class="prow' + ((p.available && !p.hidden) ? '' : ' off') + '"><div class="pthumb">' + pthumb(p) + '</div>' +
+    '<div class="pinfo"><h4>' + esc(p.name) + '</h4><small>' + esc(p.category) + ' · ' + priceLine(p) + (p.badge ? ' · ' + esc(p.badge) : '') + '</small><br><span class="ptag ' + (p.available ? 'ok' : 'so') + '">' + (p.available ? '● Available' : '● Sold out') + '</span> <span class="ptag ' + (p.hidden ? 'hid' : 'vis') + '">' + (p.hidden ? '🙈 Hidden' : '👁 Shown') + '</span></div>' +
     '<div class="pbtns"><button class="btn btn-edit" onclick="startWizard(' + p.id + ')">Edit</button>' +
-    '<button class="btn btn-tog" onclick="toggleAvail(' + p.id + ')">' + (p.available ? 'Mark sold out' : 'Back in stock') + '</button>' +
+    '<button class="btn btn-tog" onclick="toggleAvail(' + p.id + ')">' + (p.available ? 'Mark sold out' : 'Mark available') + '</button>' +
+    '<button class="btn btn-tog" onclick="toggleHidden(' + p.id + ')">' + (p.hidden ? 'Show on website' : 'Hide from website') + '</button>' +
     '<button class="btn btn-del" id="del-' + p.id + '" onclick="delProduct(' + p.id + ')">Delete</button></div></div>').join('');
 }
 async function toggleAvail(id) {
@@ -676,7 +680,14 @@ async function toggleAvail(id) {
   const { error } = await sb.from('products').update({ available: !p.available }).eq('id', id);
   if (error) { showNotif('Failed', error.message); return; }
   p.available = !p.available; renderProducts();
-  showNotif(p.available ? 'Back in stock' : 'Marked sold out', p.name);
+  showNotif(p.available ? 'Marked available' : 'Marked sold out', p.name);
+}
+async function toggleHidden(id) {
+  const p = PRODS.find(x => x.id === id); if (!p) return;
+  const { error } = await sb.from('products').update({ hidden: !p.hidden }).eq('id', id);
+  if (error) { showNotif('Failed', /hidden/.test(error.message) ? 'Run the v17 SQL in Supabase first' : error.message); return; }
+  p.hidden = !p.hidden; renderProducts();
+  showNotif(p.hidden ? 'Hidden from website' : 'Shown on website', p.name);
 }
 let delArm = null;
 async function delProduct(id) {
@@ -726,7 +737,7 @@ function priceLine(p) {
 }
 function startWizard(id) {
   const p = id ? PRODS.find(x => x.id === id) : null;
-  W = { step: 1, id: id || null, category: p ? p.category : '', name: p ? p.name : '', desc: p ? (p.description || '') : '', portions: portionsFrom(p), badge: p ? (p.badge || '') : '', ingredients: p ? (p.ingredients || '') : '', allergens: p ? (p.allergens || '') : '', emoji: p ? (p.emoji || '') : '', photo: p ? p.photo : null, video: p ? (p.video_url || '') : '', available: p ? p.available : true, err: '' };
+  W = { step: 1, id: id || null, category: p ? p.category : '', name: p ? p.name : '', desc: p ? (p.description || '') : '', portions: portionsFrom(p), badge: p ? (p.badge || '') : '', ingredients: p ? (p.ingredients || '') : '', allergens: p ? (p.allergens || '') : '', emoji: p ? (p.emoji || '') : '', photo: p ? p.photo : null, video: p ? (p.video_url || '') : '', available: p ? p.available : true, hidden: p ? !!p.hidden : false, err: '' };
   if (p) W.step = 2;
   document.getElementById('wiz').classList.add('on');
   drawWiz();
@@ -743,6 +754,7 @@ function readStep2() {
   W.allergens = document.getElementById('wAll').value.trim();
   W.emoji = document.getElementById('wEmoji').value.trim();
   W.available = document.getElementById('wAvail').checked;
+  const wh = document.getElementById('wShow'); if (wh) W.hidden = !wh.checked;
   const wv = document.getElementById('wVideo'); if (wv) W.video = wv.value.trim();
 }
 function pickCat(c) { W.category = c; drawWiz(); }
@@ -774,7 +786,8 @@ function drawWiz() {
       '<div class="fld"><label>What\'s inside (ingredients)</label><textarea id="wIng" rows="2" maxlength="300" placeholder="e.g. Chicken mince, onion, garlic, black pepper, wheat flour, butter">' + esc(W.ingredients) + '</textarea></div>' +
       '<div class="fld"><label>Allergy info</label><textarea id="wAll" rows="2" maxlength="200" placeholder="e.g. Contains gluten, milk, egg">' + esc(W.allergens) + '</textarea></div>' +
       '<div class="row2"><div class="fld"><label>Emoji (if no photo)</label><input id="wEmoji" maxlength="4" value="' + esc(W.emoji || CAT_EMOJI[W.category] || '🍞') + '"></div>' +
-      '<div class="fld"><label>Available</label><label style="display:flex;gap:.5rem;align-items:center;text-transform:none;font-size:.9rem;color:var(--text)"><input id="wAvail" type="checkbox" style="width:auto" ' + (W.available ? 'checked' : '') + '> On sale</label></div></div>' +
+      '<div class="fld"><label>In stock</label><label style="display:flex;gap:.5rem;align-items:center;text-transform:none;font-size:.9rem;color:var(--text)"><input id="wAvail" type="checkbox" style="width:auto" ' + (W.available ? 'checked' : '') + '> Available (untick = Sold out)</label></div></div>' +
+      '<div class="fld"><label>On website</label><label style="display:flex;gap:.5rem;align-items:center;text-transform:none;font-size:.9rem;color:var(--text)"><input id="wShow" type="checkbox" style="width:auto" ' + (W.hidden ? '' : 'checked') + '> Show on website (untick = Hidden)</label></div>' +
       '<div class="err" id="wErr">' + esc(W.err) + '</div><div class="mfoot"><button class="btn btn-ghost" onclick="readStep2();' + (W.id ? 'closeWiz()' : 'W.step=1;drawWiz()') + '">' + (W.id ? 'Cancel' : '← Back') + '</button><button class="btn btn-gold" onclick="step2Next()">Next →</button></div>';
   } else {
     h += '<div class="prev"><div class="pic">' + (W.photo ? '<img src="' + W.photo + '" alt="">' : esc(W.emoji || '🍞')) + '</div><div class="pb"><div style="font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">' + esc(W.category) + (W.badge ? ' · ' + esc(W.badge) : '') + '</div><div style="font-weight:700;font-size:1.05rem;margin:.2rem 0">' + esc(W.name) + '</div><div style="color:var(--text-md);font-size:.85rem;margin-bottom:.5rem">' + esc(W.desc) + '</div><div style="font-weight:800;color:var(--green)">' + (W.portions.half && W.portions.full ? 'Half EUR ' + Number(W.portions.pHalf).toFixed(2) + ' · Full EUR ' + Number(W.portions.pFull).toFixed(2) : (W.portions.half ? 'Half EUR ' + Number(W.portions.pHalf).toFixed(2) : 'EUR ' + Number(W.portions.pFull).toFixed(2))) + '</div></div></div>' +
@@ -824,12 +837,13 @@ async function onVideo(inp) {
 }
 async function publish() {
   const btn = document.getElementById('pubBtn'); btn.disabled = true; btn.textContent = 'Saving…';
-  const row = { category: W.category, name: W.name, description: W.desc, base_price: mainPrice(W.portions), price_half: W.portions.half ? Number(W.portions.pHalf) : null, price_full: W.portions.full ? Number(W.portions.pFull) : null, badge: W.badge, ingredients: W.ingredients, allergens: W.allergens, emoji: W.emoji || CAT_EMOJI[W.category] || '🍞', photo: W.photo, video_url: W.video || null, available: W.available };
+  const row = { category: W.category, name: W.name, description: W.desc, base_price: mainPrice(W.portions), price_half: W.portions.half ? Number(W.portions.pHalf) : null, price_full: W.portions.full ? Number(W.portions.pFull) : null, badge: W.badge, ingredients: W.ingredients, allergens: W.allergens, emoji: W.emoji || CAT_EMOJI[W.category] || '🍞', photo: W.photo, video_url: W.video || null, available: W.available, hidden: !!W.hidden };
   let error;
   if (!W.id) row.sort = PRODS.length ? Math.max(...PRODS.map(p => p.sort || 0)) + 1 : 1;
   const save = r => W.id ? sb.from('products').update(r).eq('id', W.id) : sb.from('products').insert(r);
   ({ error } = await save(row));
   if (error && /ingredients|allergens/.test(error.message)) { const r2 = Object.assign({}, row); delete r2.ingredients; delete r2.allergens; ({ error } = await save(r2)); if (!error) showNotif('Saved without ingredients', 'Run the new SQL in Supabase first'); }
+  if (error && /hidden/.test(error.message)) { W.err = 'Hide/Show needs one quick database update first. Run the v17 SQL in Supabase (SQL Editor), then tap Save again.'; drawWiz(); return; }
   if (error && /price_half|price_full/.test(error.message)) { W.err = 'Half/Full prices need one quick database update first. Run the "half-full-prices" SQL in Supabase (SQL Editor), then tap Save again.'; drawWiz(); return; }
   if (error && /video_url/.test(error.message)) { const r3 = Object.assign({}, row); delete r3.video_url; ({ error } = await save(r3)); if (!error) showNotif('Saved without video', 'Run the video SQL in Supabase first'); }
   if (error) { W.err = 'Save failed: ' + error.message; drawWiz(); return; }
