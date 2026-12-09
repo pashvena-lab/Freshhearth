@@ -1367,7 +1367,11 @@ body.dark .cine{filter:none}
 .product-card.pcx.soldout{opacity:1!important;filter:none!important}
 .product-card.pcx.soldout .pc-art>*:not(.stock){filter:grayscale(.75);opacity:.7}
 .c-cta:disabled,.cp-add:disabled,.cz-add:disabled{background:#8a8a8a!important;color:#fff!important;cursor:not-allowed;box-shadow:none}
-@media(max-width:899px){.stock.s-hero{right:auto;left:4%;bottom:4%}}
+.sold-stamp{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sold-stamp span{display:inline-block;transform:rotate(-14deg);font-family:'Anton','Impact',sans-serif;font-size:clamp(2.8rem,15vw,6.2rem);letter-spacing:4px;line-height:1;color:#fff;background:rgba(170,18,18,.86);padding:.12em .45em .16em;border:6px double rgba(255,255,255,.9);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);text-shadow:0 2px 0 rgba(0,0,0,.25);animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampIn{from{opacity:0;transform:rotate(-14deg) scale(1.8)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+.cine-stage:has(.sold-stamp) .c-art{filter:grayscale(.7) brightness(.85)}
+@media (prefers-reduced-motion:reduce){.sold-stamp span{animation:none}}
 @media(max-width:899px){
   .cine-panel{display:none}
   .c-next-m{display:flex;align-items:center;position:absolute;right:-4px;top:50%;z-index:30;transform:translateY(-50%);height:46px;padding:0 .55rem 0 .7rem;border:1.5px solid rgba(255,255,255,.5);border-radius:24px 0 0 24px;background:var(--c2,#3a1a08);box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer;animation:nxPop 1.6s ease-in-out infinite}
@@ -2062,7 +2066,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v17</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v18</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2712,8 +2716,9 @@ function cineArt(p,u,mode){
 
 let CINE={i:0,size:'full',qty:1,tags:[],gift:'',auto:true,dir:0};
 function stockPill(p,where){
-  var so=p.available===false;
-  return '<span class="stock '+where+(so?' so':' ok')+'"><i></i>'+(so?'Sold out':'Available')+'</span>';
+  if(p.available!==false) return '';
+  if(where==='s-hero') return '<div class="sold-stamp" aria-label="Sold out"><span>SOLD OUT</span></div>';
+  return '<span class="stock '+where+' so"><i></i>Sold out</span>';
 }
 function cineList(){ return PRODUCTS; }
 function cineProduct(){ const L=cineList(); return L[Math.max(0,Math.min(CINE.i,L.length-1))]; }
