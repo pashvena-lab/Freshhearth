@@ -1357,6 +1357,17 @@ body.dark .po-card{background:#1E1408}
   .cine-hint{display:none}
 }
 body.dark .cine{filter:none}
+.cine-swipe,.c-cta{display:none}
+@media(max-width:899px){
+  .cine-panel{display:none}
+  .cine-swipe{display:flex;align-items:center;justify-content:center;gap:.6rem;position:relative;z-index:5;margin:-.2rem 0 .9rem;padding:.7rem .8rem;border-radius:16px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.35);font-family:'Anton','Impact',sans-serif;font-size:clamp(1.15rem,5.6vw,1.6rem);letter-spacing:1.5px;line-height:1.05;text-align:center;color:#fff;cursor:pointer;transition:opacity .4s,max-height .4s,margin .4s,padding .4s;max-height:90px;overflow:hidden}
+  .cine-swipe b{font-weight:400}
+  .cine-swipe i{font-style:normal;color:var(--ac,#FFD08A);font-size:1.5em;animation:swNudge 1.1s ease-in-out infinite}
+  .cine-swipe.gone{opacity:0;max-height:0;margin:0;padding:0;border-width:0;pointer-events:none}
+  .c-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;border:0;border-radius:50px;padding:.95rem 1.8rem;font-weight:800;font-size:1.02rem;background:var(--ac,#FFD08A);color:#2b1608;box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer;font-family:inherit}
+  .c-cta:disabled{opacity:.55}
+}
+@keyframes swNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
 /* menu */
 .menu-title{text-align:center;margin:0 auto 1.2rem}
 .menu-title h2{font-family:'Anton','Impact',sans-serif;font-weight:400;font-size:clamp(3.6rem,17vw,9rem);line-height:.9;letter-spacing:2px;color:var(--brown);text-transform:uppercase}
@@ -1912,6 +1923,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 
 <!-- CINEMATIC HERO -->
 <div class="cine" id="top">
+  <div class="cine-swipe" id="cSwipe" onclick="cineGo(1,true)" role="button" aria-label="Swipe to see more dishes"><b>SWIPE</b><i>➜</i><b>TO SEE MORE DISHES</b></div>
   <div class="cine-ghost" id="cGhost"></div>
   <div class="cine-grid">
     <div class="cine-copy" id="cCopy"></div>
@@ -2021,7 +2033,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v11</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v12</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2675,11 +2687,11 @@ function cineProduct(){ const L=cineList(); return L[Math.max(0,Math.min(CINE.i,
 function cineRefresh(){ const L=cineList(); if(!L.length) return; if(CINE.i>=L.length) CINE.i=0; cineRender(0); }
 function cineGo(d,manual){
   const L=cineList(); if(!L.length) return;
-  if(manual) CINE.auto=false;
+  if(manual){ CINE.auto=false; var sw=document.getElementById('cSwipe'); if(sw) sw.classList.add('gone'); }
   CINE.i=(CINE.i+d+L.length)%L.length; CINE.dir=d; CINE.size='full'; CINE.qty=1; CINE.tags=[]; CINE.gift='';
   cineRender(d);
 }
-function cineSet(i){ const L=cineList(); CINE.auto=false; CINE.dir=i>CINE.i?1:-1; CINE.i=i; CINE.size='full'; CINE.qty=1; CINE.tags=[]; CINE.gift=''; cineRender(CINE.dir); }
+function cineSet(i){ const L=cineList(); CINE.auto=false; var sw=document.getElementById('cSwipe'); if(sw) sw.classList.add('gone'); CINE.dir=i>CINE.i?1:-1; CINE.i=i; CINE.size='full'; CINE.qty=1; CINE.tags=[]; CINE.gift=''; cineRender(CINE.dir); }
 function cineRender(dir){
   const L=cineList(), p=cineProduct(), el=document.getElementById('top'); if(!p||!el) return;
   const pal=palFor(p);
@@ -2691,7 +2703,8 @@ function cineRender(dir){
   document.getElementById('cCopy').innerHTML='<div class="c-idx">'+String(CINE.i+1).padStart(2,'0')+'<i></i>'+esc(catLabel(p.category).toUpperCase())+(/patt/i.test(p.name||'')?' PATTY':'')+(p.badge?' · '+esc(p.badge).toUpperCase():'')+'</div>'
     +'<h1 class="c-name">'+esc(p.name)+'</h1><div class="c-tag">'+tagFor(p)+'</div><p class="c-desc">'+esc(p.desc)+'</p>'
     +(chips.length?'<div class="c-chips">'+chips.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':'')
-    +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>';
+    +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>'
+    +'<button class="c-cta" '+(p.available===false?'disabled':'onclick="openCustomise('+p.id+')"')+'>'+(p.available===false?'Sold out':'Add to cart 🛒')+'</button>';
   document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>';
   cinePanel();
   setTimeout(observeMedia,0);
