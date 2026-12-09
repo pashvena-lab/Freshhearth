@@ -183,6 +183,11 @@ input,select{font-family:inherit}
   .plist{grid-template-columns:minmax(0,1fr)}
   .search-input{max-width:none}
 }
+.portrow{display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;padding:.5rem .7rem;border:1px solid var(--border,#3a3a4a);border-radius:12px;opacity:.6}
+.portrow.on{opacity:1;border-color:var(--gold)}
+.portrow .ptick{display:flex;gap:.5rem;align-items:center;min-width:92px;font-weight:700;text-transform:none;font-size:1rem;color:var(--text)}
+.portrow .ptick input{width:22px;height:22px;accent-color:var(--gold)}
+.portrow input[type=number]{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -234,7 +239,7 @@ input,select{font-family:inherit}
   </div>
 
   <div class="main">
-    <div class="mobtop"><span>🍞 FreshHearth Admin</span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
+    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v10</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
     <div id="page-products" style="display:none">
       <div class="topbar"><div class="page-title">Products</div>
         <div class="topbar-right"><div class="live-badge"><div class="live-dot"></div>Live on shop</div><a class="refresh-btn" href="index.html" target="_blank" style="text-decoration:none">View shop ↗</a></div></div>
@@ -661,7 +666,7 @@ function renderProducts() {
   if (!PRODS.length) { el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🥟</div><div>No products yet. Tap “Add product”.</div></div>'; return; }
   el.innerHTML = PRODS.map(p =>
     '<div class="prow' + (p.available ? '' : ' off') + '"><div class="pthumb">' + pthumb(p) + '</div>' +
-    '<div class="pinfo"><h4>' + esc(p.name) + '</h4><small>' + esc(p.category) + ' · EUR ' + Number(p.base_price).toFixed(2) + (p.badge ? ' · ' + esc(p.badge) : '') + '</small><br><small style="color:' + (p.available ? 'var(--green)' : 'var(--red)') + '">' + (p.available ? '● On sale' : '● Sold out / hidden from ordering') + '</small></div>' +
+    '<div class="pinfo"><h4>' + esc(p.name) + '</h4><small>' + esc(p.category) + ' · ' + priceLine(p) + (p.badge ? ' · ' + esc(p.badge) : '') + '</small><br><small style="color:' + (p.available ? 'var(--green)' : 'var(--red)') + '">' + (p.available ? '● On sale' : '● Sold out / hidden from ordering') + '</small></div>' +
     '<div class="pbtns"><button class="btn btn-edit" onclick="startWizard(' + p.id + ')">Edit</button>' +
     '<button class="btn btn-tog" onclick="toggleAvail(' + p.id + ')">' + (p.available ? 'Mark sold out' : 'Back in stock') + '</button>' +
     '<button class="btn btn-del" id="del-' + p.id + '" onclick="delProduct(' + p.id + ')">Delete</button></div></div>').join('');
@@ -690,9 +695,38 @@ async function delProduct(id) {
 
 /* ---- wizard ---- */
 let W = null;
+const PATTY_CATS_A = ['chicken', 'mutton', 'veg'];
+function portionsFrom(p) {
+  if (!p) return { half: false, full: true, pHalf: '', pFull: '' };
+  const h = p.price_half, f = p.price_full;
+  if ((h !== null && h !== undefined) || (f !== null && f !== undefined)) {
+    return { half: h !== null && h !== undefined, full: f !== null && f !== undefined, pHalf: h ?? '', pFull: f ?? '' };
+  }
+  const b = Number(p.base_price) || 0;
+  if (PATTY_CATS_A.indexOf(p.category) >= 0) return { half: true, full: true, pHalf: (Math.round(b * 0.6 * 20) / 20).toFixed(2), pFull: b.toFixed(2) };
+  return { half: false, full: true, pHalf: '', pFull: b.toFixed(2) };
+}
+function portionPrices(P) {
+  const o = {};
+  if (P.half) o.half = Number(P.pHalf);
+  if (P.full) o.full = Number(P.pFull);
+  return o;
+}
+function mainPrice(P) { const o = portionPrices(P); return o.full !== undefined ? o.full : o.half; }
+function portTick(k) {
+  readStep2();
+  W.portions[k] = !W.portions[k];
+  drawWiz();
+}
+function priceLine(p) {
+  const h = p.price_half, f = p.price_full, has = v => v !== null && v !== undefined;
+  if (has(h) && has(f)) return 'Half EUR ' + Number(h).toFixed(2) + ' · Full EUR ' + Number(f).toFixed(2);
+  if (has(h)) return 'Half EUR ' + Number(h).toFixed(2);
+  return 'EUR ' + Number(has(f) ? f : p.base_price).toFixed(2);
+}
 function startWizard(id) {
   const p = id ? PRODS.find(x => x.id === id) : null;
-  W = { step: 1, id: id || null, category: p ? p.category : '', name: p ? p.name : '', desc: p ? (p.description || '') : '', price: p ? p.base_price : '', badge: p ? (p.badge || '') : '', ingredients: p ? (p.ingredients || '') : '', allergens: p ? (p.allergens || '') : '', emoji: p ? (p.emoji || '') : '', photo: p ? p.photo : null, video: p ? (p.video_url || '') : '', available: p ? p.available : true, err: '' };
+  W = { step: 1, id: id || null, category: p ? p.category : '', name: p ? p.name : '', desc: p ? (p.description || '') : '', portions: portionsFrom(p), badge: p ? (p.badge || '') : '', ingredients: p ? (p.ingredients || '') : '', allergens: p ? (p.allergens || '') : '', emoji: p ? (p.emoji || '') : '', photo: p ? p.photo : null, video: p ? (p.video_url || '') : '', available: p ? p.available : true, err: '' };
   if (p) W.step = 2;
   document.getElementById('wiz').classList.add('on');
   drawWiz();
@@ -701,7 +735,8 @@ function closeWiz() { document.getElementById('wiz').classList.remove('on'); W =
 function readStep2() {
   if (!W || W.step !== 2) return;
   W.name = document.getElementById('wName').value.trim();
-  W.price = document.getElementById('wPrice').value;
+  const ph = document.getElementById('wPHalf'), pf = document.getElementById('wPFull');
+  if (ph) W.portions.pHalf = ph.value; if (pf) W.portions.pFull = pf.value;
   W.desc = document.getElementById('wDesc').value.trim();
   W.badge = document.getElementById('wBadge').value;
   W.ingredients = document.getElementById('wIng').value.trim();
@@ -730,8 +765,12 @@ function drawWiz() {
       '<input id="wVideo" placeholder="…or paste a video link (https://…mp4)" value="' + esc(W.video || '') + '">' +
       (W.video ? '<button class="btn btn-ghost" style="margin-top:.4rem" onclick="readStep2();W.video=\'\';drawWiz()">Remove video</button>' : '') + '</div>' +
       '<div class="fld"><label>Name</label><input id="wName" maxlength="60" value="' + esc(W.name) + '" placeholder="e.g. BBQ Chicken Patty"></div>' +
-      '<div class="row2"><div class="fld"><label>Price (EUR, medium)</label><input id="wPrice" type="number" step="0.05" min="0" inputmode="decimal" value="' + esc(W.price) + '" placeholder="3.50"></div>' +
-      '<div class="fld"><label>Label</label><select id="wBadge">' + BADGES.map(b => '<option value="' + esc(b) + '"' + (W.badge === b ? ' selected' : '') + '>' + (b || 'None') + '</option>').join('') + '</select></div></div>' +
+      '<div class="fld"><label>Portions &amp; prices (EUR) – tick what you sell</label>' +
+      '<div class="portrow' + (W.portions.half ? ' on' : '') + '"><label class="ptick"><input type="checkbox" ' + (W.portions.half ? 'checked' : '') + ' onchange="portTick(\'half\')"> Half</label>' +
+      '<input id="wPHalf" type="number" step="0.05" min="0" inputmode="decimal" placeholder="e.g. 4.50" value="' + esc(W.portions.pHalf) + '"' + (W.portions.half ? '' : ' disabled') + '></div>' +
+      '<div class="portrow' + (W.portions.full ? ' on' : '') + '"><label class="ptick"><input type="checkbox" ' + (W.portions.full ? 'checked' : '') + ' onchange="portTick(\'full\')"> Full</label>' +
+      '<input id="wPFull" type="number" step="0.05" min="0" inputmode="decimal" placeholder="e.g. 8.99" value="' + esc(W.portions.pFull) + '"' + (W.portions.full ? '' : ' disabled') + '></div></div>' +
+      '<div class="fld"><label>Label</label><select id="wBadge">' + BADGES.map(b => '<option value="' + esc(b) + '"' + (W.badge === b ? ' selected' : '') + '>' + (b || 'None') + '</option>').join('') + '</select></div>' +
       '<div class="fld"><label>Description</label><textarea id="wDesc" rows="3" maxlength="160" placeholder="What makes it special?">' + esc(W.desc) + '</textarea></div>' +
       '<div class="fld"><label>What\'s inside (ingredients)</label><textarea id="wIng" rows="2" maxlength="300" placeholder="e.g. Chicken mince, onion, garlic, black pepper, wheat flour, butter">' + esc(W.ingredients) + '</textarea></div>' +
       '<div class="fld"><label>Allergy info</label><textarea id="wAll" rows="2" maxlength="200" placeholder="e.g. Contains gluten, milk, egg">' + esc(W.allergens) + '</textarea></div>' +
@@ -739,7 +778,7 @@ function drawWiz() {
       '<div class="fld"><label>Available</label><label style="display:flex;gap:.5rem;align-items:center;text-transform:none;font-size:.9rem;color:var(--text)"><input id="wAvail" type="checkbox" style="width:auto" ' + (W.available ? 'checked' : '') + '> On sale</label></div></div>' +
       '<div class="err" id="wErr">' + esc(W.err) + '</div><div class="mfoot"><button class="btn btn-ghost" onclick="readStep2();' + (W.id ? 'closeWiz()' : 'W.step=1;drawWiz()') + '">' + (W.id ? 'Cancel' : '← Back') + '</button><button class="btn btn-gold" onclick="step2Next()">Next →</button></div>';
   } else {
-    h += '<div class="prev"><div class="pic">' + (W.photo ? '<img src="' + W.photo + '" alt="">' : esc(W.emoji || '🍞')) + '</div><div class="pb"><div style="font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">' + esc(W.category) + (W.badge ? ' · ' + esc(W.badge) : '') + '</div><div style="font-weight:700;font-size:1.05rem;margin:.2rem 0">' + esc(W.name) + '</div><div style="color:var(--text-md);font-size:.85rem;margin-bottom:.5rem">' + esc(W.desc) + '</div><div style="font-weight:800;color:var(--green)">from EUR ' + Number(W.price).toFixed(2) + '</div></div></div>' +
+    h += '<div class="prev"><div class="pic">' + (W.photo ? '<img src="' + W.photo + '" alt="">' : esc(W.emoji || '🍞')) + '</div><div class="pb"><div style="font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">' + esc(W.category) + (W.badge ? ' · ' + esc(W.badge) : '') + '</div><div style="font-weight:700;font-size:1.05rem;margin:.2rem 0">' + esc(W.name) + '</div><div style="color:var(--text-md);font-size:.85rem;margin-bottom:.5rem">' + esc(W.desc) + '</div><div style="font-weight:800;color:var(--green)">' + (W.portions.half && W.portions.full ? 'Half EUR ' + Number(W.portions.pHalf).toFixed(2) + ' · Full EUR ' + Number(W.portions.pFull).toFixed(2) : (W.portions.half ? 'Half EUR ' + Number(W.portions.pHalf).toFixed(2) : 'EUR ' + Number(W.portions.pFull).toFixed(2))) + '</div></div></div>' +
       '<p style="font-size:.8rem;color:var(--text-md);margin-top:.7rem">This is exactly how customers will see it. Tap publish and it appears on the shop straight away.</p>' +
       '<div class="err" id="wErr">' + esc(W.err) + '</div><div class="mfoot"><button class="btn btn-ghost" onclick="W.step=2;drawWiz()">← Back</button><button class="btn btn-gold" id="pubBtn" onclick="publish()">' + (W.id ? 'Save changes' : 'Confirm & publish') + '</button></div>';
   }
@@ -754,7 +793,9 @@ function step1Next() {
 function step2Next() {
   readStep2();
   if (!W.name) { W.err = 'Please enter a name'; drawWiz(); return; }
-  if (W.price === '' || isNaN(Number(W.price)) || Number(W.price) <= 0) { W.err = 'Please enter a valid price'; drawWiz(); return; }
+  if (!W.portions.half && !W.portions.full) { W.err = 'Tick Half, Full or both'; drawWiz(); return; }
+  const pp = portionPrices(W.portions);
+  for (const k in pp) { if (isNaN(pp[k]) || pp[k] <= 0) { W.err = 'Please enter a price for ' + (k === 'half' ? 'Half' : 'Full'); drawWiz(); return; } }
   W.err = ''; W.step = 3; drawWiz();
 }
 function compressImage(file, max, q) {
@@ -786,12 +827,13 @@ async function onVideo(inp) {
 }
 async function publish() {
   const btn = document.getElementById('pubBtn'); btn.disabled = true; btn.textContent = 'Saving…';
-  const row = { category: W.category, name: W.name, description: W.desc, base_price: Number(W.price), badge: W.badge, ingredients: W.ingredients, allergens: W.allergens, emoji: W.emoji || CAT_EMOJI[W.category] || '🍞', photo: W.photo, video_url: W.video || null, available: W.available };
+  const row = { category: W.category, name: W.name, description: W.desc, base_price: mainPrice(W.portions), price_half: W.portions.half ? Number(W.portions.pHalf) : null, price_full: W.portions.full ? Number(W.portions.pFull) : null, badge: W.badge, ingredients: W.ingredients, allergens: W.allergens, emoji: W.emoji || CAT_EMOJI[W.category] || '🍞', photo: W.photo, video_url: W.video || null, available: W.available };
   let error;
   if (!W.id) row.sort = PRODS.length ? Math.max(...PRODS.map(p => p.sort || 0)) + 1 : 1;
   const save = r => W.id ? sb.from('products').update(r).eq('id', W.id) : sb.from('products').insert(r);
   ({ error } = await save(row));
   if (error && /ingredients|allergens/.test(error.message)) { const r2 = Object.assign({}, row); delete r2.ingredients; delete r2.allergens; ({ error } = await save(r2)); if (!error) showNotif('Saved without ingredients', 'Run the new SQL in Supabase first'); }
+  if (error && /price_half|price_full/.test(error.message)) { W.err = 'Half/Full prices need one quick database update first. Run the "half-full-prices" SQL in Supabase (SQL Editor), then tap Save again.'; drawWiz(); return; }
   if (error && /video_url/.test(error.message)) { const r3 = Object.assign({}, row); delete r3.video_url; ({ error } = await save(r3)); if (!error) showNotif('Saved without video', 'Run the video SQL in Supabase first'); }
   if (error) { W.err = 'Save failed: ' + error.message; drawWiz(); return; }
   closeWiz(); await loadProducts(); showNotif('Published ✓', 'Customers can see it now');

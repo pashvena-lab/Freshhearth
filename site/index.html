@@ -2022,7 +2022,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪</span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v10</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2395,15 +2395,36 @@ const CAT_STYLE = {
 };
 const PATTY_CATS=['chicken','mutton','veg'];
 function isPatty(p){ return PATTY_CATS.indexOf(p.category)>=0; }
-function sizeKeys(p){ return isPatty(p)?['half','full','large']:['full']; }
-function sizeName(p,k){ if(isPatty(p)) return cap(k); return p.category==='dessert'?'Box':'Plate'; }
+function hasPortions(p){ return p.priceHalf!=null||p.priceFull!=null; }
+function priceFor(p,k){
+  if(hasPortions(p)){ var v=(k==='half')?p.priceHalf:p.priceFull; return v==null?null:v; }
+  return p.basePrice*(isPatty(p)?SIZE_MULT[k]:1);
+}
+function sizeKeys(p){
+  if(hasPortions(p)) return ['half','full'].filter(function(k){return priceFor(p,k)!=null;});
+  return isPatty(p)?['half','full','large']:['full'];
+}
+function defSize(p){ var K=sizeKeys(p); return K.indexOf('full')>=0?'full':K[0]; }
+function showPortions(p){ return sizeKeys(p).length>1; }
+function shownPrice(p){
+  if(!hasPortions(p)) return p.basePrice;
+  return Math.min.apply(null,sizeKeys(p).map(function(k){return priceFor(p,k);}));
+}
+function priceTag(p,up){
+  var t;
+  if(showPortions(p)) t='from';
+  else if(hasPortions(p)) t=(sizeKeys(p)[0]==='half'?'half portion':'full portion');
+  else t=isPatty(p)?'from':(p.category==='dessert'?'per box':'per plate');
+  return up?t.toUpperCase():t;
+}
+function sizeName(p,k){ if(hasPortions(p)||isPatty(p)) return cap(k); return p.category==='dessert'?'Box':'Plate'; }
 function fromLbl(p){ return isPatty(p)?'FROM':''; }
 function catStyle(c){ return CAT_STYLE[c] || {theme:'theme-mutton',bg:'#F5ECE0',accent:'#8B5E3C',emoji:'🍞',label:''}; }
 function catLabel(c){ const l = catStyle(c).label; return l || (c.charAt(0).toUpperCase()+c.slice(1)); }
 function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function mapProduct(r){
   const st = catStyle(r.category);
-  return { id:r.id, category:r.category, name:r.name, desc:r.description||'', basePrice:Number(r.base_price)||0,
+  return { id:r.id, category:r.category, name:r.name, desc:r.description||'', basePrice:Number(r.base_price)||0, priceHalf:(r.price_half==null?null:Number(r.price_half)), priceFull:(r.price_full==null?null:Number(r.price_full)),
     badge:r.badge||'', ingredients:r.ingredients||'', allergens:r.allergens||'', emoji:r.emoji||st.emoji, photo:r.photo||null, video:r.video_url||((/butter/i.test(r.name||'')&&!r.photo)?'videos/butter-chicken-pour.mp4':null), available:r.available!==false,
     bg:st.bg, accent:st.accent, theme:st.theme };
 }
@@ -2671,7 +2692,7 @@ function cineRender(dir){
   document.getElementById('cCopy').innerHTML='<div class="c-idx">'+String(CINE.i+1).padStart(2,'0')+'<i></i>'+esc(catLabel(p.category).toUpperCase())+(isPatty(p)?' PATTY':'')+(p.badge?' · '+esc(p.badge).toUpperCase():'')+'</div>'
     +'<h1 class="c-name">'+esc(p.name)+'</h1><div class="c-tag">'+tagFor(p)+'</div><p class="c-desc">'+esc(p.desc)+'</p>'
     +(chips.length?'<div class="c-chips">'+chips.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':'')
-    +'<div class="c-price"><small>'+(isPatty(p)?'FROM':(p.category==='dessert'?'PER BOX':'PER PLATE'))+'</small><b>€'+p.basePrice.toFixed(2)+'</b></div>';
+    +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>';
   document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>';
   cinePanel();
   setTimeout(observeMedia,0);
@@ -2683,9 +2704,9 @@ function cineRender(dir){
 function cinePanel(){
   const p=cineProduct(); if(!p) return;
   const el=document.getElementById('cPanel'); if(!el) return;
-  const pat=isPatty(p); if(!pat) CINE.size='full'; const total=p.basePrice*(pat?SIZE_MULT[CINE.size]:1)*CINE.qty;
+  const SK=sizeKeys(p), pat=SK.length>1; if(SK.indexOf(CINE.size)<0) CINE.size=defSize(p); const total=priceFor(p,CINE.size)*CINE.qty;
   el.innerHTML='<div class="cp-title">MAKE IT YOURS</div>'
-    +(pat?'<div class="cp-lab">Portion</div><div class="cp-chips">'+Object.keys(SIZE_MULT).map(function(k){return '<button class="'+(CINE.size===k?'on':'')+'" onclick="CINE.size=\''+k+'\';cinePanel()">'+cap(k)+'<small>€'+(p.basePrice*SIZE_MULT[k]).toFixed(2)+'</small></button>';}).join('')+'</div>':'')
+    +(pat?'<div class="cp-lab">Portion</div><div class="cp-chips">'+SK.map(function(k){return '<button class="'+(CINE.size===k?'on':'')+'" onclick="CINE.size=\''+k+'\';cinePanel()">'+cap(k)+'<small>€'+priceFor(p,k).toFixed(2)+'</small></button>';}).join('')+'</div>':'')
     +'<div class="cp-lab">Quantity</div><div class="cp-qty"><button onclick="CINE.qty=Math.max(1,CINE.qty-1);cinePanel()" aria-label="Less">−</button><span>'+CINE.qty+'</span><button onclick="CINE.qty+=1;cinePanel()" aria-label="More">+</button></div>'
     +'<div class="cp-lab">Extras</div><div class="cp-chips tags">'+CZ_TAGS.map(function(t){const on=CINE.tags.indexOf(t)>=0;return '<button class="'+(on?'on':'')+'" onclick="cineTag(\''+t+'\')">'+(on?'✓ ':'')+t+'</button>';}).join('')+'</div>'
     +(CINE.tags.indexOf('Gift message')>=0?'<input class="cp-input" maxlength="120" placeholder="Your gift message" value="'+esc(CINE.gift)+'" oninput="CINE.gift=this.value">':'')
@@ -2735,11 +2756,11 @@ function productCard(p){
     +'<div class="pc-art" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+'</div>'
     +'<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div>'
     +'<div class="pc-desc">'+esc(p.desc)+'</div>'+rate
-    +'<div class="pc-foot"><div class="pc-price"><small>'+(isPatty(p)?'from':(p.category==='dessert'?'per box':'per plate'))+'</small>€'+p.basePrice.toFixed(2)+'</div><div class="pc-btns">'+btns+'</div></div></div></div>';
+    +'<div class="pc-foot"><div class="pc-price"><small>'+priceTag(p,false)+'</small>€'+shownPrice(p).toFixed(2)+'</div><div class="pc-btns">'+btns+'</div></div></div></div>';
 }
 function quickAdd(id){
   const p=PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
-  currentProduct=p; customise={size:'full',qty:1,tags:[],gift:'',note:''}; addToCart();
+  currentProduct=p; customise={size:defSize(p),qty:1,tags:[],gift:'',note:''}; addToCart();
 }
 function renderProducts(){
   setTimeout(observeMedia,0);
@@ -2863,7 +2884,7 @@ function filterCat(cat, el){
 // ══════════════════════════════════════════════
 function openCustomise(id){
   currentProduct = PRODUCTS.find(p=>p.id===id);
-  customise = {size:'full',qty:1,tags:[],gift:'',note:''};
+  customise = {size:defSize(currentProduct),qty:1,tags:[],gift:'',note:''};
   renderCustomise();
   openOverlay('customiseOverlay');
 }
@@ -2886,8 +2907,8 @@ function renderCustomise(){
   const p = currentProduct;
   const modal = document.querySelector('#customiseOverlay .modal');
   const keep = modal ? modal.scrollTop : 0;
-  const mult = isPatty(p)?SIZE_MULT[customise.size]:1;
-  const unit = p.basePrice * mult;
+  const SK=sizeKeys(p), pat=SK.length>1; if(SK.indexOf(customise.size)<0) customise.size=defSize(p);
+  const unit = priceFor(p,customise.size);
   const linePrice = unit * customise.qty;
   const pic = p.photo
     ? '<img src="'+p.photo+'" alt="">'
@@ -2907,14 +2928,14 @@ function renderCustomise(){
         +(p.ingredients?'<div><b>🥣 What\'s inside</b><span>'+esc(p.ingredients)+'</span></div>':'')
         +'<div class="'+(hasAl?'cz-al warn':'cz-al')+'"><b>⚠️ Allergy info</b><span>'+(hasAl?esc(p.allergens.replace(/[.\s]+$/,'')):'Made in a kitchen that handles gluten, milk, egg, nuts and more')+'. Have an allergy? Tell us in the instructions below.</span></div>'
       +'</div>'
-      +(!isPatty(p)?'':'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">1</span>Choose portion</div>'
-        +'<div class="cz-sizes">'+Object.keys(SIZE_MULT).map(function(k){
-          return '<button class="cz-size'+(customise.size===k?' on':'')+'" onclick="setSize(\''+k+'\')"><b>'+cap(k)+'</b><em>€'+(p.basePrice*SIZE_MULT[k]).toFixed(2)+'</em><small>'+sizeDesc[k]+'</small></button>';
+      +(!pat?'':'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">1</span>Choose portion</div>'
+        +'<div class="cz-sizes">'+SK.map(function(k){
+          return '<button class="cz-size'+(customise.size===k?' on':'')+'" onclick="setSize(\''+k+'\')"><b>'+cap(k)+'</b><em>€'+priceFor(p,k).toFixed(2)+'</em><small>'+sizeDesc[k]+'</small></button>';
         }).join('')+'</div></div>')
-      +'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">'+(isPatty(p)?2:1)+'</span>How many?</div>'
+      +'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">'+(pat?2:1)+'</span>How many?</div>'
         +'<div class="cz-qty"><button onclick="setQty('+(customise.qty-1)+')" aria-label="Less"'+(customise.qty<=1?' disabled':'')+'>−</button><span>'+customise.qty+'</span><button onclick="setQty('+(customise.qty+1)+')" aria-label="More">+</button>'
         +'<small>€'+unit.toFixed(2)+' each</small></div></div>'
-      +'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">'+(isPatty(p)?3:2)+'</span>Special instructions <i>(optional)</i></div>'
+      +'<div class="cz-sec"><div class="cz-lab"><span class="cz-n">'+(pat?3:2)+'</span>Special instructions <i>(optional)</i></div>'
         +'<div class="cz-tags">'+CZ_TAGS.map(function(t){var on=customise.tags.indexOf(t)>=0;return '<button class="'+(on?'on':'')+'" onclick="toggleTag(\''+t+'\')">'+(on?'✓ ':'+ ')+t+'</button>';}).join('')+'</div>'
         +(customise.tags.indexOf('Gift message')>=0?'<input id="czGift" class="cz-input" maxlength="120" placeholder="Your gift message (e.g. Happy Birthday Sara!)" value="'+esc(customise.gift)+'" oninput="customise.gift=this.value" style="margin-bottom:.5rem">':'')
         +'<textarea class="cz-input" rows="2" placeholder="Anything else? Allergies, how you like it…" oninput="customise.note=this.value">'+esc(customise.note)+'</textarea></div>'
@@ -2932,7 +2953,8 @@ function setQty(n){if(n<1)return;customise.qty=n;renderCustomise();}
 // ══════════════════════════════════════════════
 function addToCart(){
   const p = currentProduct;
-  const price = p.basePrice * (isPatty(p)?SIZE_MULT[customise.size]:1) * customise.qty;
+  if(sizeKeys(p).indexOf(customise.size)<0) customise.size=defSize(p);
+  const price = priceFor(p,customise.size) * customise.qty;
   cart.push({
     id: Date.now(),
     productId: p.id,
