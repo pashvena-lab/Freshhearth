@@ -1357,9 +1357,14 @@ body.dark .po-card{background:#1E1408}
   .cine-hint{display:none}
 }
 body.dark .cine{filter:none}
-.c-cta-m{display:none}
+.c-cta-m,.c-next-m{display:none}
 @media(max-width:899px){
   .cine-panel{display:none}
+  .c-next-m{display:flex;align-items:center;position:absolute;right:-4px;top:50%;z-index:30;transform:translateY(-50%);height:46px;padding:0 .55rem 0 .7rem;border:1.5px solid rgba(255,255,255,.5);border-radius:24px 0 0 24px;background:var(--c2,#3a1a08);box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer;animation:nxPop 1.6s ease-in-out infinite}
+  .c-next-m em{font-style:normal;font-size:.56rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;line-height:1.25;text-align:right;margin-right:.45rem;opacity:.92}
+  .c-next-m span{display:inline-block;margin-left:-.12em;animation:nxSlide 1.6s ease-in-out infinite}
+  .c-next-m span+span{opacity:.55;animation-delay:.12s}
+  .c-next-m:active{background:rgba(255,255,255,.25)}
   .c-cta-m{display:block;text-align:center;position:relative;z-index:4;margin-top:-.4rem}
   .c-cta-m .c-cta{width:100%;max-width:340px}
   .cine-copy .c-idx,.cine-copy .c-desc,.cine-copy .c-chips{display:none}
@@ -1369,6 +1374,9 @@ body.dark .cine{filter:none}
   .c-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;border:0;border-radius:50px;padding:.95rem 1.8rem;font-weight:800;font-size:1.02rem;background:var(--ac,#FFD08A);color:#2b1608;box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer;font-family:inherit}
   .c-cta:disabled{opacity:.55}
 }
+@keyframes nxPop{0%,60%,100%{transform:translateY(-50%) scale(1)}70%{transform:translateY(-50%) scale(1.18)}80%{transform:translateY(-50%) scale(.95)}90%{transform:translateY(-50%) scale(1.06)}}
+@keyframes nxSlide{0%,55%,100%{transform:translateX(0)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.c-next-m,.c-next-m span{animation:none!important}}
 @keyframes swNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
 /* menu */
 .menu-title{text-align:center;margin:0 auto 1.2rem}
@@ -2035,7 +2043,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v13</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v15</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2708,7 +2716,8 @@ function cineRender(dir){
     +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>'
 ;
   var cm=document.getElementById('cCtaM'); if(cm) cm.innerHTML='<button class="c-cta" '+(p.available===false?'disabled':'onclick="openCustomise('+p.id+')"')+'>'+(p.available===false?'Sold out':'Add to cart 🛒')+'</button>';
-  document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>';
+  document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>'
+    +'<button class="c-next-m" onclick="cineGo(1,true)" aria-label="Swipe for more dishes"><em>Swipe<br>for more</em><span>›</span><span>›</span></button>';
   cinePanel();
   setTimeout(observeMedia,0);
   document.getElementById('cDots').innerHTML=L.map(function(q,k){
