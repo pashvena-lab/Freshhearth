@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="FreshHearth">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta name="description" content="FreshHearth – order freshly made chicken and veg patties, butter chicken, biryani, roast chicken and Kashmiri firni online in Ireland. Cash on delivery or Revolut.">
 <title>FreshHearth | Fresh Patties, Biryani & Curries in Ireland</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -1909,7 +1910,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 <!-- INSTALL PROMPT -->
 <div id="installPrompt">
   <div class="install-prompt-header">
-    <div class="install-app-icon">🍞</div>
+    <div class="install-app-icon"><img src="icon.png" alt="FreshHearth" style="width:100%;height:100%;border-radius:inherit;object-fit:cover"></div>
     <div>
       <div class="install-prompt-title">Add FreshHearth to Home Screen</div>
       <div class="install-prompt-sub">Order faster — works like a real app!</div>
@@ -1973,12 +1974,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
   <div class="cine-hint">Swipe or tap to change flavour</div>
 </div>
 
-<div class="strip"><div class="strip-in">
-  <div class="strip-it"><i>🥟</i><div><b>Made fresh</b>every single day</div></div>
-  <div class="strip-it"><i>🎨</i><div><b>Your way</b>half or full, less salt, extra spice</div></div>
-  <div class="strip-it"><i>🛵</i><div><b>Home delivery</b><span id="stripDel">free over €15</span></div></div>
-  <div class="strip-it"><i>💬</i><div><b>Easy ordering</b>confirmed on WhatsApp</div></div>
-</div></div>
+
 
 <!-- MAIN MENU -->
 
@@ -2003,6 +1999,12 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 
   <div class="product-grid" id="productGrid"></div>
 </section>
+<div class="strip strip-low"><div class="strip-in">
+  <div class="strip-it"><i>🥟</i><div><b>Made fresh</b>every single day</div></div>
+  <div class="strip-it"><i>🎨</i><div><b>Your way</b>half or full, less salt, extra spice</div></div>
+  <div class="strip-it"><i>🛵</i><div><b>Home delivery</b><span id="stripDel">free over €15</span></div></div>
+  <div class="strip-it"><i>💬</i><div><b>Easy ordering</b>confirmed on WhatsApp</div></div>
+</div></div>
 
 
 <!-- REVIEWS SECTION -->
@@ -2066,7 +2068,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v18</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v21</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2118,6 +2120,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 <div class="overlay" id="customiseOverlay" onclick="closeOnBackdrop(event,'customiseOverlay')">
   <div class="modal">
     <div class="modal-handle"></div>
+    <div id="czCine"></div>
     <div id="customiseContent"></div>
   </div>
 </div>
@@ -2744,7 +2747,7 @@ function cineRender(dir){
     +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>'
 ;
   var cm=document.getElementById('cCtaM'); if(cm) cm.innerHTML='<button class="c-cta" '+(p.available===false?'disabled':'onclick="openCustomise('+p.id+')"')+'>'+(p.available===false?'Sold out':'Add to cart 🛒')+'</button>';
-  document.getElementById('cStage').innerHTML='<div class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>'
+  document.getElementById('cStage').innerHTML='<div data-peek="'+p.id+'" class="c-art '+(dir>0?'in-r':(dir<0?'in-l':''))+'">'+cineArt(p,'h',  'hero')+floaters(p)+'</div>'
     +stockPill(p,'s-hero')
     +'<button class="c-next-m" onclick="cineGo(1,true)" aria-label="Swipe for more dishes"><em>Swipe<br>for more</em><span>›</span><span>›</span></button>';
   cinePanel();
@@ -2804,7 +2807,7 @@ function productCard(p){
   return '<div class="product-card pcx'+(avail?'':' soldout')+'" style="--c1:'+pal.c1+';--c2:'+pal.c2+';--ac:'+pal.ac+'">'
     +(function(){var g=ghostName(p.name);return '<div class="pc-ghost" style="white-space:pre;line-height:.92;font-size:'+Math.min(86,Math.floor(300/(g.n*0.5)))+'px">'+esc(g.text)+'</div>';})()
     +(p.badge?'<span class="pc-badge">'+esc(p.badge)+'</span>':'')
-    +'<div class="pc-art" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+stockPill(p,'s-card')+'</div>'
+    +'<div class="pc-art" data-peek="'+p.id+'" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+stockPill(p,'s-card')+'</div>'
     +'<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div>'
     +'<div class="pc-desc">'+esc(p.desc)+'</div>'+rate
     +'<div class="pc-foot"><div class="pc-price"><small>'+priceTag(p,false)+'</small>€'+shownPrice(p).toFixed(2)+'</div><div class="pc-btns" id="pcb'+p.id+'">'+btns+'</div></div></div></div>';
@@ -2847,6 +2850,7 @@ async function loadProducts(){
     const {data,error} = await sb.from('products').select('*').order('sort').order('id');
     if(error) throw error;
     PRODUCTS = data.map(mapProduct).filter(function(p){return !p.hidden;});
+    setTimeout(fhOpenLinkedDish,300);
   }catch(e){ console.log('products load failed, using built-in menu', e); }
   renderCatPills(); renderProducts(); renderFooterCats();
 }
@@ -2936,6 +2940,7 @@ function filterCat(cat, el){
 function openCustomise(id){
   currentProduct = PRODUCTS.find(p=>p.id===id);
   customise = {size:defSize(currentProduct),qty:1,tags:[],gift:'',note:''};
+  czCinema(currentProduct);
   renderCustomise();
   openOverlay('customiseOverlay');
 }
@@ -3348,6 +3353,7 @@ function openOverlay(id){
   document.body.style.overflow='hidden';
 }
 function closeOverlay(id){
+  if(id==='customiseOverlay'){ try{ czCinema(null); }catch(e){} }
   document.getElementById(id).classList.remove('open');
   document.body.style.overflow='';
 }
@@ -3838,7 +3844,7 @@ function buildDrawer(){
   if(currentUser){ h += it('🧾','My orders & profile','openProfile()'); }
   else { h += it('👤','Sign in / Create account','handleUserBtn()'); }
   if(owner) h += it('⚙️','Admin panel',"location.href='admin.html'");
-  h += sec('App') + it('🌙','Dark mode','toggleDark()') + it('📲','Install app','showInstallPrompt()')
+  h += sec('App') + it('🌙','Dark mode','toggleDark()') + it('📲','Install app','showInstallPrompt(true)') + it('🔔','Notifications','fhEnablePush()')
     + sec('Legal') + it('🔒','Privacy policy',"openInfo('privacy')") + it('📄','Terms of sale',"openInfo('terms')");
   document.getElementById('drBody').innerHTML = h;
 }
@@ -4280,7 +4286,7 @@ function hideWelcomeScreen(){
   ws.classList.add('hidden');
   setTimeout(()=>{ ws.style.display='none'; }, 400);
   // Show install prompt after 5 seconds
-  setTimeout(showInstallPrompt, 5000);
+  setTimeout(function(){ if(typeof fhBusy==='function' && fhBusy()) return; showInstallPrompt(); }, 5000);
 }
 
 async function doWelcomeLogin(){
@@ -4914,5 +4920,361 @@ if('serviceWorker' in navigator){
 }
 </script>
 
+
+<style>
+/* ===== v19: strip below menu ===== */
+.strip.strip-low{margin:1.6rem 0 .6rem}
+/* ===== v19: cinematic video in the order sheet ===== */
+#czCine:empty{display:none}
+.czc{position:relative;aspect-ratio:16/10;max-height:46vh;width:100%;background:#000;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0}
+.czc video{width:100%;height:100%;object-fit:cover;display:block;animation:czZoom 9s ease-out both}
+@keyframes czZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.czc::before,.czc::after{content:'';position:absolute;left:0;right:0;z-index:2;pointer-events:none;background:#000;height:9%;animation:czBars 1.1s ease-out both}
+.czc::before{top:0}.czc::after{bottom:0}
+@keyframes czBars{from{height:50%}to{height:9%}}
+@keyframes pkBars{from{height:30%}to{height:6%}}
+.czc-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.72),transparent 45%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 30%);pointer-events:none}
+.czc-cap{position:absolute;left:1.1rem;bottom:12%;z-index:3;color:#fff;animation:czCap .9s .5s ease-out both}
+.czc-cap small{display:block;font-size:.66rem;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-bottom:.15rem}
+.czc-cap b{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+@keyframes czCap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.czc-btn{position:absolute;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.czc-x{top:12%;right:.9rem}.czc-snd{bottom:12%;right:.9rem}
+#czCine:not(:empty)+#customiseContent .cz-x{display:none}
+#czCine:not(:empty)+#customiseContent .cz-hero{border-radius:0}
+/* animated scene for dishes without an uploaded video */
+.czs{background:#000}
+.czs-bg{position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 55%,var(--c1),var(--c2) 75%,#000);animation:czsBg 8s ease-in-out infinite alternate}
+@keyframes czsBg{from{filter:brightness(.85)}to{filter:brightness(1.1)}}
+.czs-light{position:absolute;inset:-20%;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,230,180,.22) 48%,transparent 60%);animation:czsSweep 6s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes czsSweep{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.czs-cam{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:czsCam 12s ease-in-out infinite alternate}
+@keyframes czsCam{0%{transform:scale(1.18) translate(3%,2%) rotate(-1.5deg)}100%{transform:scale(1) translate(-2%,-1%) rotate(1deg)}}
+.czs-cam:has(.czs-art){padding-bottom:6%}
+.czs-photo{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.05)}
+.czs-art{width:min(50%,300px);aspect-ratio:440/380;position:relative;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.czs-art .c-svg{position:absolute;inset:0;width:100%;height:100%;animation:none}
+.czs-steam{position:absolute;left:50%;top:22%;z-index:2;width:120px;height:120px;transform:translateX(-50%);pointer-events:none}
+.czs-steam i{position:absolute;bottom:0;width:22px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(6px);opacity:0;animation:czsSteam 4.5s ease-out infinite}
+.czs-steam i:nth-child(1){left:20px}.czs-steam i:nth-child(2){left:50px;animation-delay:1.4s}.czs-steam i:nth-child(3){left:80px;animation-delay:2.8s}
+@keyframes czsSteam{0%{opacity:0;transform:translateY(30px) scaleX(.7)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70px) scaleX(1.4) skewX(10deg)}}
+.czs-dust{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.czs-dust b{position:absolute;bottom:-10px;border-radius:50%;background:var(--ac,#FFD08A);opacity:0;box-shadow:0 0 10px var(--ac,#FFD08A);animation:czsDust 8s linear infinite}
+@keyframes czsDust{0%{opacity:0;transform:translateY(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-120%) translateX(20px)}}
+@media (prefers-reduced-motion:reduce){.czc video,.czc::before,.czc::after,.czc-cap,.czs-bg,.czs-light,.czs-cam,.czs-steam i,.czs-dust b{animation:none}}
+/* ===== v19: Ask FreshHearth assistant ===== */
+#asfab{position:fixed;left:1.25rem;bottom:calc(74px + 5rem);z-index:99;height:46px;padding:0 1rem 0 .8rem;border-radius:23px;border:0;background:#2C1810;color:#FFD08A;font:700 .9rem/1 inherit;font-family:inherit;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer}
+#asfab span{color:#fff}
+@media(min-width:900px){#asfab{left:auto;right:1.25rem;bottom:calc(5.4rem + 62px)}}
+#aspanel{position:fixed;right:16px;bottom:16px;z-index:1200;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 100px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -12px rgba(30,15,5,.5);display:none;flex-direction:column;overflow:hidden;color:#2C1810}
+#aspanel.on{display:flex}
+@media(max-width:760px){#aspanel{left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:min(80vh,620px)}}
+.ash{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#2C1810,#5a2e12);color:#fff}
+.ash b{display:block;font-size:1.02rem}.ash small{opacity:.8;font-size:.75rem}
+.ash button{background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer}
+.asb{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FBF5EC}
+.asm{max-width:90%;background:#fff;border:1px solid #EADBC6;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.9rem;line-height:1.45}
+.asm.me{align-self:flex-end;background:#2C1810;color:#fff;border-color:#2C1810;border-radius:14px 14px 4px 14px}
+.aswa{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none;border-radius:20px;padding:7px 12px;font-weight:700;font-size:.82rem}
+.aslink{display:inline-block;margin-top:8px;background:none;border:1px solid #2C1810;color:#2C1810;border-radius:18px;padding:6px 12px;font:700 .8rem inherit;font-family:inherit;cursor:pointer}
+.asc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.asc button{border:1px solid #EADBC6;border-radius:12px;background:#fff;padding:0 0 8px;text-align:left;cursor:pointer;overflow:hidden;font:inherit;color:#2C1810}
+.asc .im{width:100%;aspect-ratio:4/3;display:grid;place-items:center;font-size:2rem;overflow:hidden}
+.asc .im img{width:100%;height:100%;object-fit:cover}
+.asc b{display:block;font-size:.78rem;padding:6px 8px 0;line-height:1.25}
+.asc i{display:block;font-style:normal;font-size:.78rem;padding:2px 8px 0;color:#B5531C;font-weight:800}
+.asc .so{color:#b91c1c}
+.aschips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.aschips button{border:1px solid #E3D2BC;background:#fff;border-radius:16px;padding:6px 10px;font-size:.8rem;color:#2C1810;cursor:pointer;font-family:inherit}
+.asf{display:flex;gap:8px;padding:10px;border-top:1px solid #EADBC6;background:#fff}
+.asf input{flex:1;border:1px solid #EADBC6;border-radius:20px;padding:10px 14px;font:inherit;font-size:16px;color:#2C1810;background:#fff}
+.asf button{width:44px;border:0;border-radius:50%;background:#2C1810;color:#fff;font-size:1rem;cursor:pointer}
+.ashr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.84rem;margin-top:4px}
+/* ===== v19: install + notifications ===== */
+#installBanner{display:none!important}
+#installPrompt .install-app-icon{overflow:hidden;padding:0}
+.ios-share{display:inline-flex;vertical-align:-3px;width:18px;height:18px}
+#notifyCard{visibility:hidden;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:1100;width:min(440px,calc(100% - 1.5rem));background:#2C1810;color:#fff;border-radius:18px;padding:1rem 1.1rem;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;gap:.8rem;align-items:center;transition:transform .45s cubic-bezier(.2,1,.3,1)}
+#notifyCard.show{transform:translate(-50%,0);visibility:visible}
+#notifyCard .ni{font-size:1.8rem}
+#notifyCard b{display:block;font-size:.95rem}
+#notifyCard small{opacity:.8;font-size:.78rem;line-height:1.3;display:block}
+#notifyCard .nb{display:flex;flex-direction:column;gap:.35rem;margin-left:auto}
+#notifyCard button{border:0;border-radius:50px;padding:.5rem .9rem;font:800 .8rem inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+#notifyCard .y{background:#FFD08A;color:#2C1810}#notifyCard .n{background:transparent;color:#fff;opacity:.75}
+@media(min-width:900px){#notifyCard{bottom:1.5rem}}
+</style>
+<div id="notifyCard" role="dialog" aria-label="Turn on notifications"><div class="ni">🔔</div><div><b>Get offers &amp; order updates</b><small>We'll only send you the good stuff: deals, new dishes and your order status.</small></div><div class="nb"><button class="y" onclick="fhEnablePush()">Turn on</button><button class="n" onclick="fhNotifyLater()">Not now</button></div></div>
+<script>
+/* ================= v19: cinematic video when a dish is opened ================= */
+function sheetVideo(p){ if(!p) return null; return p.video || (/butter/i.test(p.name||'') ? 'videos/butter-chicken-pour.mp4' : null); }
+function czCinema(p){
+  var box=document.getElementById('czCine'); if(!box) return;
+  var old=box.querySelector('video'); if(old){ try{ old.pause(); }catch(e){} }
+  if(!p){ box.innerHTML=''; return; }
+  var v=sheetVideo(p);
+  if(!v){ box.innerHTML=czScene(p); return; }
+  box.innerHTML='<div class="czc"><video src="'+esc(v)+'" autoplay muted loop playsinline preload="auto" aria-label="'+esc(p.name)+' video" onerror="document.getElementById(\'czCine\').innerHTML=\'\'"></video>'
+    +'<div class="czc-shade"></div><div class="czc-cap"><small>'+(p.available===false?'Sold out today':'Freshly made')+'</small><b>'+esc(p.name)+'</b></div>'
+    +'<button class="czc-btn czc-x" onclick="closeOverlay(\'customiseOverlay\')" aria-label="Close">✕</button>'
+    +'<button class="czc-btn czc-snd" onclick="czSound(this)" aria-label="Turn sound on">🔇</button></div>';
+  var vid=box.querySelector('video'); if(vid){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+}
+function czScene(p){
+  var pal=palFor(p), so=p.available===false;
+  var pic=p.photo ? '<img class="czs-photo" src="'+esc(p.photo)+'" alt="'+esc(p.name)+'">' : '<div class="czs-art">'+cineArt(p,'zs'+p.id,'sheet')+'</div>';
+  var steam='<div class="czs-steam"><i></i><i></i><i></i></div>';
+  var dots=''; for(var k=0;k<14;k++){ dots+='<b style="left:'+((k*37)%100)+'%;animation-delay:'+(-k*0.9).toFixed(1)+'s;animation-duration:'+(7+(k%5))+'s;width:'+(3+(k%4)*2)+'px;height:'+(3+(k%4)*2)+'px"></b>'; }
+  return '<div class="czc czs" style="--c1:'+pal.c1+';--c2:'+pal.c2+';--ac:'+pal.ac+'">'
+    +'<div class="czs-bg"></div><div class="czs-light"></div>'
+    +'<div class="czs-cam">'+pic+'</div>'+steam+'<div class="czs-dust">'+dots+'</div>'
+    +'<div class="czc-shade"></div><div class="czc-cap"><small>'+(so?'Sold out today':'Freshly made')+'</small><b>'+esc(p.name)+'</b></div>'
+    +'<button class="czc-btn czc-x" onclick="closeOverlay(\'customiseOverlay\')" aria-label="Close">✕</button></div>';
+}
+function czSound(b){ var v=document.querySelector('#czCine video'); if(!v) return; v.muted=!v.muted; b.textContent=v.muted?'🔇':'🔊'; b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off'); if(!v.muted){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } }
+
+/* ================= v19: Ask FreshHearth (answers from the live menu + shop settings) ================= */
+var AS={log:[],open:false};
+function asMoney(n){ return '€'+Number(n).toFixed(2); }
+function asPriceTxt(p){
+  var K=sizeKeys(p);
+  if(K.length>1 && hasPortions(p)) return K.map(function(k){return cap(k)+' '+asMoney(priceFor(p,k));}).join(' · ');
+  if(K.length>1) return 'from '+asMoney(shownPrice(p));
+  return asMoney(shownPrice(p));
+}
+function asCards(L){
+  return '<div class="asc">'+L.slice(0,4).map(function(p){
+    var im=p.photo?'<img src="'+esc(p.photo)+'" alt="">':esc(p.emoji||'🍽️');
+    var pal=palFor(p);
+    return '<button onclick="asClose();openCustomise('+p.id+')"><div class="im" style="background:linear-gradient(155deg,'+pal.c1+','+pal.c2+')">'+im+'</div><b>'+esc(p.name)+'</b><i'+(p.available===false?' class="so">Sold out':'>'+asPriceTxt(p))+'</i></button>';
+  }).join('')+'</div>';
+}
+function asWA(q){ return 'https://wa.me/353899492810?text='+encodeURIComponent(('Hi FreshHearth! '+(q?'"'+q+'"':'')).trim()); }
+function asHuman(q,msg){ return (msg||'Our team will answer this personally.')+'<br><a class="aswa" href="'+asWA(q)+'" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>'; }
+function asFindProducts(q){
+  var words=q.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2 && ['the','and','for','with','have','you','your','what','show','price','much','how','any','some','menu','dish','dishes','food','under','below','less','than','cost','order','want','get','can','give','me','please','do','is','are','of','in','a'].indexOf(w)<0;});
+  if(!words.length) return [];
+  var scored=PRODUCTS.map(function(p){ var t=(p.name+' '+p.desc+' '+(p.ingredients||'')+' '+catLabel(p.category)).toLowerCase(); var sc=0; words.forEach(function(w){ if(t.indexOf(w)>=0) sc+=(p.name.toLowerCase().indexOf(w)>=0?3:1); if(w.length>4 && t.indexOf(w.slice(0,w.length-1))>=0) sc+=.5; }); return {p:p,sc:sc}; }).filter(function(x){return x.sc>0;});
+  scored.sort(function(a,b){return b.sc-a.sc;});
+  return scored.map(function(x){return x.p;});
+}
+function asHours(){
+  var nm=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return '<div class="ashr">'+[1,2,3,4,5,6,0].map(function(d){var h=OPENING_HOURS[d];return '<span>'+nm[d]+'</span><b>'+((!h||h.closed)?'Closed':h.open+' – '+h.close)+'</b>';}).join('')+'</div>';
+}
+function asAnswer(raw){
+  var q=raw.toLowerCase().trim();
+  if(/^(hi|hello|hey|salam|assalam|aoa|hlo|hiya|good (morning|evening|afternoon))\b/.test(q)) return 'Hello! 👋 I can show you dishes and prices, delivery charges, opening hours and allergy info. What would you like?';
+  if(/hour|open|close|timing|time.*(open|close)|when.*(open|deliver)|today/.test(q) && !/how long/.test(q)){
+    var o=checkOpenStatus();
+    return (o?'✅ <b>We\'re open now</b> and taking orders.':'⏰ <b>We\'re closed right now.</b> You can still browse and schedule for later.')+'<br><br><b>Opening hours</b>'+asHours();
+  }
+  if(/deliver|delivery|shipping|charge|fee|minimum|min order|radius|area|how long|how far|reach/.test(q)){
+    var r=SETTINGS&&SETTINGS.radius_km?'<br>We deliver within <b>'+Number(SETTINGS.radius_km)+' km</b> of our kitchen.':'';
+    return '<b>Delivery</b><br>Delivery charge: <b>'+asMoney(DELIVERY_CHARGE)+'</b><br>Free delivery on orders over <b>'+asMoney(FREE_DELIVERY_THRESHOLD)+'</b><br>Minimum order: <b>'+asMoney(MIN_ORDER)+'</b>'+r+'<br>Usual delivery time: about 30–45 minutes.';
+  }
+  if(/pay|payment|revolut|cash|card|apple pay|google pay/.test(q)) return '<b>Payment</b><br>💵 Cash on delivery<br>📱 Revolut (card / Apple Pay) at checkout';
+  if(/allerg|gluten|nut|dairy|milk|egg|lactose|halal/.test(q)){
+    var F=asFindProducts(q);
+    if(/halal/.test(q)) return asHuman(raw,'For halal questions, our team will confirm personally.');
+    if(F.length){ var p=F[0]; return '<b>'+esc(p.name)+'</b><br>'+(p.ingredients?'Ingredients: '+esc(p.ingredients)+'<br>':'')+'Allergy info: '+(p.allergens?esc(p.allergens):'not listed')+'<br><br>Our kitchen also handles gluten, milk, egg and nuts.'+asHuman(raw,'<br>For a serious allergy, please check with us first.'); }
+    return 'Each dish shows its ingredients and allergy info when you tap it. Our kitchen handles gluten, milk, egg and nuts.<br>'+asHuman(raw,'For a serious allergy, please check with us first.');
+  }
+  if(/how (to|do i|can i) (order|buy)|place.*order|ordering/.test(q)) return '<b>How to order</b><br>1. Tap a dish and choose Half or Full.<br>2. Tap <b>Add to cart</b>, then open the 🛒 cart.<br>3. Check out and pay by cash or Revolut.<br>Your order is confirmed on WhatsApp.';
+  if(/track|where is my|my order|status/.test(q)) return 'You can follow your order live here:<br><button class="aslink" onclick="asClose();openTrack()">📦 Track my order</button>';
+  if(/half|full|portion|size/.test(q)) return 'Many dishes come in <b>Half</b> and <b>Full</b> portions. Tap a dish to pick one: the price updates straight away.';
+  if(/offer|deal|discount|promo|code|coupon/.test(q)) return (SETTINGS&&SETTINGS.banner_on!==false&&SETTINGS.banner_text?'🎉 '+esc(SETTINGS.banner_text)+'<br><br>':'')+'Promo codes go in the box at checkout.';
+  var under=q.match(/(?:under|below|less than|max|within)\s*€?\s*(\d+(?:\.\d+)?)/);
+  var L=PRODUCTS.slice();
+  var cat=/\bveg|vegetarian|vegan\b/.test(q)?'veg':(/chicken|meat/.test(q)?'chicken':null);
+  if(/spic|hot\b/.test(q)) L=L.filter(function(p){return /spicy|\bhot\b|chilli|fiery|pepper|heat/i.test(p.name+' '+p.desc+' '+(p.badge||''));});
+  else if(/sweet|dessert|firni/.test(q)) L=L.filter(function(p){return /firni|dessert|sweet|pudding/i.test(p.name+' '+p.desc+' '+p.category);});
+  else if(cat && !asFindProducts(q.replace(/chicken|veg\w*/g,'')).length) L=L.filter(function(p){return p.category===cat;});
+  else { var F=asFindProducts(q); if(F.length) L=F; else if(!under && !/menu|show|everything|all|price|cheap|popular|best|recommend|suggest|what.*(have|sell)/.test(q)) L=null; }
+  if(L && under){ var mx=Number(under[1]); L=L.filter(function(p){return shownPrice(p)<=mx;}); }
+  if(L && /cheap|lowest/.test(q)) L.sort(function(a,b){return shownPrice(a)-shownPrice(b);});
+  if(L && /popular|best|recommend|suggest/.test(q)) L.sort(function(a,b){return (/best|popular/i.test(b.badge||'')?1:0)-(/best|popular/i.test(a.badge||'')?1:0);});
+  if(L){
+    if(!L.length) return 'I couldn\'t find a dish like that right now.<br>'+asHuman(raw,'Ask our team, we may be able to make it:');
+    var avail=L.filter(function(p){return p.available!==false;}); var show=avail.length?avail.concat(L.filter(function(p){return p.available===false;})):L;
+    return (show.length>4?'Here are a few of our '+show.length+' dishes':'Here\'s what we have')+(under?' under '+asMoney(Number(under[1])):'')+':'+asCards(show)+(show.length>4?'<button class="aslink" onclick="asClose();goTo(\'menuSection\')">See the full menu →</button>':'');
+  }
+  return asHuman(raw,'I\'m not sure about that one.');
+}
+function asChips(){ return ['Show me the menu','Spicy dishes','Under €5','Delivery charges','Opening hours','Allergy info','Track my order','Talk to a person']; }
+function asRender(){ var b=document.getElementById('asbody'); if(!b) return;
+  b.innerHTML=AS.log.map(function(m){return '<div class="asm '+(m.me?'me':'')+'">'+m.html+'</div>';}).join('')+'<div class="aschips">'+asChips().map(function(c){return '<button onclick="asAsk(this.textContent)">'+esc(c)+'</button>';}).join('')+'</div>';
+  b.scrollTop=b.scrollHeight; }
+function asAsk(t){ t=String(t||'').trim(); if(!t) return; AS.log.push({me:1,html:esc(t)});
+  var a=/^talk to a person$/i.test(t)?asHuman('','Our team is happy to help, usually within minutes during opening hours.'):(/^track my order$/i.test(t)?asAnswer('track my order'):asAnswer(t));
+  AS.log.push({html:a}); asRender(); asIdle(); }
+function asOpen(){ AS.open=true; var p=document.getElementById('aspanel');
+  if(!p){ p=document.createElement('div'); p.id='aspanel'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Ask FreshHearth');
+    p.innerHTML='<div class="ash"><div><b>Ask FreshHearth</b><small>Instant answers · our team on WhatsApp</small></div><button onclick="asClose()" aria-label="Close">✕</button></div><div class="asb" id="asbody"></div><form class="asf" onsubmit="event.preventDefault();var i=this.q;asAsk(i.value);i.value=\'\'"><input name="q" placeholder="e.g. spicy chicken under €5" autocomplete="off" aria-label="Your question"><button aria-label="Send">➤</button></form>';
+    document.body.appendChild(p); }
+  if(!AS.log.length) AS.log.push({html:'Hi! 👋 I\'m the FreshHearth assistant. Ask me about dishes, prices, delivery or opening hours, or tap a question below.'});
+  p.classList.add('on'); asRender(); asIdle(); }
+function asClose(){ AS.open=false; var p=document.getElementById('aspanel'); if(p) p.classList.remove('on'); }
+var AS_T=null; function asIdle(){ clearTimeout(AS_T); AS_T=setTimeout(function(){ AS.log=[]; asClose(); },300000); }
+(function(){ var b=document.createElement('button'); b.id='asfab'; b.setAttribute('aria-label','Ask FreshHearth'); b.innerHTML='✨<span>Ask</span>'; b.onclick=function(){ AS.open?asClose():asOpen(); }; document.body.appendChild(b); })();
+
+/* ================= v19: install prompt every 3 minutes ================= */
+var FH_BIP=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); FH_BIP=e; });
+function fhInstalled(){ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true || localStorage.getItem('fh-installed')==='1'; }
+function fhIsIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+var SHARE_SVG='<svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+showInstallPrompt=function(force){
+  if(fhInstalled()) return;
+  var pr=document.getElementById('installPrompt'); if(!pr) return;
+  var steps=document.getElementById('installStepsText'), btn=document.getElementById('installActionBtn');
+  if(FH_BIP || deferredInstallPrompt || (typeof deferredPrompt!=='undefined' && deferredPrompt)){
+    steps.innerHTML='Tap <b>Install</b>: FreshHearth goes on your home screen with our logo, opens like an app, and can send you offers and order updates.';
+    btn.style.display=''; btn.textContent='📲 Install app';
+  } else if(fhIsIOS()){
+    steps.innerHTML='<b>On iPhone:</b> tap the Share button '+SHARE_SVG+' at the bottom of Safari, then <b>“Add to Home Screen”</b>. FreshHearth will appear with our logo.';
+    btn.style.display='none';
+  } else {
+    steps.innerHTML='Open your browser menu <b>⋮</b> and tap <b>“Install app”</b> or <b>“Add to Home screen”</b>.';
+    btn.style.display='none';
+  }
+  pr.classList.add('show');
+};
+installApp=function(){
+  var ev=FH_BIP || deferredInstallPrompt || (typeof deferredPrompt!=='undefined'?deferredPrompt:null);
+  if(!ev){ showInstallPrompt(true); return; }
+  ev.prompt();
+  ev.userChoice.then(function(c){
+    if(c.outcome==='accepted'){ localStorage.setItem('fh-installed','1'); showToast('🎉 FreshHearth installed!'); setTimeout(fhAskNotify,1500); }
+    document.getElementById('installPrompt').classList.remove('show');
+  });
+  FH_BIP=null; try{ deferredInstallPrompt=null; }catch(e){} try{ deferredPrompt=null; }catch(e){}
+};
+dismissInstallPrompt=function(){ document.getElementById('installPrompt').classList.remove('show'); };
+dismissInstall=dismissInstallPrompt;
+window.addEventListener('appinstalled',function(){ localStorage.setItem('fh-installed','1'); var pr=document.getElementById('installPrompt'); if(pr) pr.classList.remove('show'); });
+function fhBusy(){ return !!document.querySelector('.overlay.open,#peek.on') || (document.getElementById('aspanel')||{classList:{contains:function(){return false;}}}).classList.contains('on'); }
+(function(){
+  if(fhInstalled()) return;
+  var first=setTimeout(function tick(){ if(!fhInstalled() && !document.hidden && !fhBusy()) showInstallPrompt(); },30000);
+  setInterval(function(){ if(!fhInstalled() && !document.hidden && !fhBusy()) showInstallPrompt(); },180000);
+})();
+
+/* ================= v19: push notifications ================= */
+var FH_VAPID='BBgusyWvVeKVC6Sk0aZ5iPWFuEwzl70v9Ap7KGwDA7QcZOvVZGzZFY8-2cMUHvl1XcbQjDQApvX432B4veSzlhs';
+function fhPushOK(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function b64ToU8(b){ var p='='.repeat((4-b.length%4)%4), s=(b+p).replace(/-/g,'+').replace(/_/g,'/'), r=atob(s), o=new Uint8Array(r.length); for(var i=0;i<r.length;i++) o[i]=r.charCodeAt(i); return o; }
+function fhAskNotify(){
+  if(!fhPushOK() || Notification.permission!=='default') return;
+  if(fhIsIOS() && !fhInstalled()) return;               /* iPhone only allows notifications from the installed app */
+  var later=Number(localStorage.getItem('fh-notify-later')||0); if(Date.now()<later) return;
+  var c=document.getElementById('notifyCard'); if(c) c.classList.add('show');
+}
+function fhNotifyLater(){ localStorage.setItem('fh-notify-later',String(Date.now()+3*864e5)); var c=document.getElementById('notifyCard'); if(c) c.classList.remove('show'); }
+async function fhEnablePush(){
+  var c=document.getElementById('notifyCard'); if(c) c.classList.remove('show');
+  if(!fhPushOK()){ showToast('Notifications are not supported on this browser'); return; }
+  try{
+    var perm=await Notification.requestPermission();
+    if(perm!=='granted'){ showToast('Notifications are off. You can turn them on in your phone settings.'); return; }
+    var reg=await navigator.serviceWorker.ready;
+    var sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(FH_VAPID)});
+    var j=sub.toJSON();
+    var r=await sb.rpc('save_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,300)});
+    if(r.error) throw r.error;
+    localStorage.setItem('fh-push','1'); showToast('🔔 Notifications are on');
+  }catch(e){ console.log('push subscribe failed',e); showToast('Could not turn on notifications. Please try again later.'); }
+}
+async function fhRefreshPush(){
+  if(!fhPushOK() || Notification.permission!=='granted') return;
+  try{ var reg=await navigator.serviceWorker.ready; var sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(FH_VAPID)});
+    var j=sub.toJSON(); await sb.rpc('save_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,300)});
+  }catch(e){}
+}
+window.addEventListener('load',function(){
+  setTimeout(fhRefreshPush,4000);
+  if(fhInstalled()) setTimeout(fhAskNotify,8000);
+  else if(!fhIsIOS()) setTimeout(fhAskNotify,90000);
+});
+
+/* open a dish from a notification link like /?dish=12 */
+var FH_DISH_DONE=false;
+function fhOpenLinkedDish(){
+  if(FH_DISH_DONE) return; var m=/[?&]dish=(\d+)/.exec(location.search); if(!m) return;
+  var id=Number(m[1]); if(!PRODUCTS.find(function(p){return p.id===id;})) return;
+  FH_DISH_DONE=true; try{ hideWelcomeScreen(); }catch(e){} openCustomise(id);
+  try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+}
+</script>
+
+<div id="peek" aria-hidden="true"><div class="pk-card" id="pkCard"></div><div class="pk-hint">Release to close · Tap the dish to order</div></div>
+<style>
+/* ===== v21: press and hold a dish picture to preview its cinematic video ===== */
+[data-peek]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+[data-peek] img{-webkit-user-drag:none;pointer-events:none}
+#peek{position:fixed;inset:0;z-index:1300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:rgba(10,5,2,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .22s}
+#peek.on{opacity:1}
+.pk-card{width:min(92vw,560px);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.86);transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
+#peek.on .pk-card{transform:scale(1)}
+.pk-card .czc{aspect-ratio:4/5;max-height:72vh;border-radius:0}
+@media(min-width:700px){.pk-card .czc{aspect-ratio:16/10}}
+.pk-card .czc-x,.pk-card .czc-snd{display:none}
+.pk-card .czc::before,.pk-card .czc::after{animation:pkBars .45s ease-out both}
+.pk-card .czc-cap{right:1rem;animation-delay:.15s}
+.pk-price{position:absolute;left:1rem;top:9%;z-index:3;background:var(--ac,#FFD08A);color:#2a1606;font-weight:900;border-radius:50px;padding:.35rem .8rem;font-size:.95rem}
+.pk-hint{color:#fff;opacity:.75;font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase}
+.pk-ring{position:absolute;z-index:1299;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid rgba(255,255,255,.85);pointer-events:none;animation:pkRing .38s linear forwards}
+@keyframes pkRing{from{transform:scale(.3);opacity:.9}to{transform:scale(1.1);opacity:0}}
+</style>
+<script>
+/* ================= v21: press-and-hold preview ================= */
+(function(){
+  var HOLD=380, t=null, sx=0, sy=0, target=null, open=false, killClick=false;
+  function peekHTML(p){
+    var v=sheetVideo(p), pal=palFor(p);
+    var price='<div class="pk-price">'+(p.available===false?'Sold out':'€'+shownPrice(p).toFixed(2))+'</div>';
+    if(v) return '<div class="czc" style="--ac:'+pal.ac+'"><video src="'+esc(v)+'" autoplay muted loop playsinline preload="auto"></video><div class="czc-shade"></div><div class="czc-cap"><small>'+(p.available===false?'Sold out today':'Freshly made')+'</small><b>'+esc(p.name)+'</b></div>'+price+'</div>';
+    return czScene(p).replace('<button class="czc-btn czc-x"', price+'<button class="czc-btn czc-x"');
+  }
+  function show(id,x,y){
+    var p=PRODUCTS.find(function(q){return q.id===id;}); if(!p) return;
+    var r=document.createElement('div'); r.className='pk-ring'; r.style.left=x+'px'; r.style.top=y+'px'; document.body.appendChild(r); setTimeout(function(){r.remove();},450);
+    document.getElementById('pkCard').innerHTML=peekHTML(p);
+    var vid=document.querySelector('#pkCard video'); if(vid){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+    var pk=document.getElementById('peek'); pk.classList.add('on'); pk.setAttribute('aria-hidden','false');
+    open=true; killClick=true; CINE.auto=false;
+    try{ dismissInstallPrompt(); }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  }
+  function hide(){
+    if(!open) return; open=false;
+    var pk=document.getElementById('peek'); pk.classList.remove('on'); pk.setAttribute('aria-hidden','true');
+    var vid=document.querySelector('#pkCard video'); if(vid){ try{vid.pause();}catch(e){} }
+    setTimeout(function(){ if(!open) document.getElementById('pkCard').innerHTML=''; },250);
+  }
+  function cancel(){ clearTimeout(t); t=null; target=null; }
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0) return;
+    killClick=false;
+    var el=e.target.closest && e.target.closest('[data-peek]'); if(!el) return;
+    target=el; sx=e.clientX; sy=e.clientY;
+    var id=Number(el.getAttribute('data-peek'));
+    clearTimeout(t); t=setTimeout(function(){ t=null; show(id,sx,sy); },HOLD);
+  },{passive:true});
+  document.addEventListener('pointermove',function(e){
+    if(t && (Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10)) cancel();
+  },{passive:true});
+  ['pointerup','pointercancel'].forEach(function(ev){ document.addEventListener(ev,function(){ cancel(); hide(); },{passive:true}); });
+  window.addEventListener('blur',function(){ cancel(); hide(); });
+  document.addEventListener('contextmenu',function(e){ if(e.target.closest && e.target.closest('[data-peek]')) e.preventDefault(); });
+  document.addEventListener('click',function(e){
+    if(killClick && e.target.closest && e.target.closest('[data-peek]')){ e.preventDefault(); e.stopPropagation(); killClick=false; }
+  },true);
+  /* a long press must not count as a swipe on the home screen */
+  document.addEventListener('touchend',function(e){ if(open || killClick){ e.stopPropagation(); } },true);
+})();
+</script>
 </body>
 </html>

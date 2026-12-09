@@ -191,6 +191,15 @@ input,select{font-family:inherit}
 .ptag{display:inline-block;font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:20px;margin-top:.25rem}
 .ptag.ok{background:rgba(34,197,94,.15);color:var(--green)}.ptag.so{background:rgba(239,68,68,.15);color:var(--red)}
 .ptag.vis{background:var(--surface3);color:var(--text-md)}.ptag.hid{background:rgba(245,166,35,.18);color:var(--gold)}
+.pushbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-bottom:.4rem}
+.pb-h{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.pb-h b{font-size:1.02rem}.pb-h small{color:var(--gold);font-weight:700;font-size:.78rem}
+.pb-sub{color:var(--text-md);font-size:.82rem;margin:.3rem 0 .9rem}
+.pb-prev{display:flex;gap:.7rem;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:.7rem .8rem;margin:.2rem 0 .9rem}
+.pb-prev img{width:38px;height:38px;border-radius:9px}
+.pb-prev b{display:block;font-size:.88rem}.pb-prev span{font-size:.8rem;color:var(--text-md)}
+.pb-send{width:100%;padding:.85rem;font-size:.95rem}
+.pb-msg{margin-top:.6rem;font-size:.85rem}.pb-msg.ok{color:var(--green)}.pb-msg.err{color:var(--red)}
 </style>
 </head>
 <body>
@@ -242,7 +251,7 @@ input,select{font-family:inherit}
   </div>
 
   <div class="main">
-    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v18</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
+    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v21</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
     <div id="page-products" style="display:none">
       <div class="topbar"><div class="page-title">Products</div>
         <div class="topbar-right"><div class="live-badge"><div class="live-dot"></div>Live on shop</div><a class="refresh-btn" href="index.html" target="_blank" style="text-decoration:none">View shop ↗</a></div></div>
@@ -250,7 +259,18 @@ input,select{font-family:inherit}
       <div class="plist" id="plist"></div>
     </div>
     <div id="page-promos" style="display:none">
-      <div class="topbar"><div class="page-title">Promo codes</div></div>
+      <div class="topbar"><div class="page-title">Offers &amp; notifications</div></div>
+      <div class="pushbox">
+        <div class="pb-h"><b>📣 Send a notification</b><small id="pushCount">Checking…</small></div>
+        <p class="pb-sub">Goes straight to the phones of customers who turned on notifications in the FreshHearth app.</p>
+        <div class="fld"><label>Title</label><input id="pTitle" maxlength="60" placeholder="e.g. Butter chicken is back tonight 🍛"></div>
+        <div class="fld"><label>Message</label><textarea id="pBody" rows="2" maxlength="180" placeholder="e.g. Order before 8pm and get free delivery over €15"></textarea></div>
+        <div class="fld"><label>When they tap it, open</label><select id="pUrl"><option value="/">Home screen</option><option value="/#menuSection">The menu</option></select></div>
+        <div class="pb-prev" id="pPrev"><img src="icon.png" alt=""><div><b id="pPrevT">FreshHearth</b><span id="pPrevB">Your message will look like this</span></div></div>
+        <button class="btn btn-gold pb-send" id="pSend" onclick="sendPush()">Send to all app users</button>
+        <div class="pb-msg" id="pMsg"></div>
+      </div>
+      <div class="pb-h" style="margin:1.4rem 0 .6rem"><b>🏷️ Promo codes</b></div>
       <button class="bigadd" onclick="openPromo()"><span>+</span> Add promo code</button>
       <div class="plist" id="promoList"></div>
     </div>
@@ -582,8 +602,46 @@ function showPage(page) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('nav-' + page).classList.add('active');
   if (page === 'analytics') loadAnalytics();
-  if (page === 'promos') loadPromos();
+  if (page === 'promos') { loadPromos(); loadPushCount(); }
   if (page === 'settings') loadSettings();
+}
+
+/* ===== push notifications ===== */
+let PUSH_N = 0, pushArm = false;
+async function loadPushCount() {
+  const el = document.getElementById('pushCount'); if (!el) return;
+  const { count, error } = await sb.from('push_subs').select('endpoint', { count: 'exact', head: true });
+  if (error) { el.textContent = /push_subs|does not exist|schema cache/i.test(error.message) ? 'Run the v19 SQL in Supabase first' : 'Could not count subscribers'; PUSH_N = 0; return; }
+  PUSH_N = count || 0; el.textContent = PUSH_N + (PUSH_N === 1 ? ' phone subscribed' : ' phones subscribed');
+  const sel = document.getElementById('pUrl');
+  if (sel && PRODS && PRODS.length && sel.options.length <= 2) PRODS.filter(p => !p.hidden).forEach(p => { const o = document.createElement('option'); o.value = '/?dish=' + p.id; o.textContent = 'Dish: ' + p.name; sel.appendChild(o); });
+}
+function pushPreview() {
+  const t = (document.getElementById('pTitle') || {}).value, b = (document.getElementById('pBody') || {}).value;
+  document.getElementById('pPrevT').textContent = t || 'FreshHearth';
+  document.getElementById('pPrevB').textContent = b || 'Your message will look like this';
+}
+document.addEventListener('input', e => { if (e.target && (e.target.id === 'pTitle' || e.target.id === 'pBody')) { pushPreview(); pushArm = false; const b = document.getElementById('pSend'); if (b) b.textContent = 'Send to all app users'; } });
+async function sendPush() {
+  const title = document.getElementById('pTitle').value.trim(), body = document.getElementById('pBody').value.trim(), url = document.getElementById('pUrl').value;
+  const msg = document.getElementById('pMsg'), btn = document.getElementById('pSend');
+  if (!title || !body) { msg.className = 'pb-msg err'; msg.textContent = 'Please write a title and a message.'; return; }
+  if (!pushArm) { pushArm = true; btn.textContent = 'Tap again to send to ' + PUSH_N + (PUSH_N === 1 ? ' phone' : ' phones'); msg.textContent = ''; setTimeout(() => { if (pushArm) { pushArm = false; btn.textContent = 'Send to all app users'; } }, 5000); return; }
+  pushArm = false; btn.disabled = true; btn.textContent = 'Sending…'; msg.className = 'pb-msg'; msg.textContent = '';
+  try {
+    const { data, error } = await sb.functions.invoke('send-push', { body: { title, body, url } });
+    if (error) throw error;
+    if (data && data.error) throw new Error(data.error);
+    msg.className = 'pb-msg ok';
+    msg.textContent = '✓ Sent to ' + (data.sent || 0) + (data.sent === 1 ? ' phone' : ' phones') + (data.removed ? ' · ' + data.removed + ' old phones removed' : '') + (data.failed ? ' · ' + data.failed + ' failed' : '');
+    showNotif('Notification sent', title);
+    document.getElementById('pTitle').value = ''; document.getElementById('pBody').value = ''; pushPreview(); loadPushCount();
+  } catch (e) {
+    msg.className = 'pb-msg err';
+    const m = String((e && e.message) || e);
+    msg.textContent = /not found|404|Failed to send a request|FunctionsFetchError|FunctionsHttpError/i.test(m) ? 'The send-push function is not set up in Supabase yet (see the setup steps).' : 'Send failed: ' + m;
+  }
+  btn.disabled = false; btn.textContent = 'Send to all app users';
 }
 
 async function loadAnalytics() {
@@ -770,7 +828,7 @@ function drawWiz() {
   } else if (W.step === 2) {
     h += '<label class="photobox" id="pbox">' + (W.photo ? '<img src="' + W.photo + '" alt="">' : '📷 Tap to add a photo<br><small>(optional – emoji is used if none)</small>') + '<input type="file" accept="image/*" style="display:none" onchange="onPhoto(this)"></label>' +
       (W.photo ? '<button class="btn btn-ghost" style="margin:-.4rem 0 .8rem" onclick="readStep2();W.photo=null;drawWiz()">Remove photo</button>' : '') +
-      '<div class="fld"><label>Video (optional) – plays on the menu and the big home screen</label>' +
+      '<div class="fld"><label>🎬 Video (optional) – how it\'s made or served at the table. Plays on the menu, the home screen and when a customer opens the dish</label>' +
       (W.video ? '<video src="' + esc(W.video) + '" muted controls playsinline style="width:100%;max-height:190px;border-radius:12px;background:#000;margin-bottom:.4rem"></video>' : '') +
       '<label class="btn btn-ghost" style="display:block;text-align:center;cursor:pointer;margin-bottom:.4rem">🎬 ' + (W.video ? 'Replace video' : 'Upload video') + ' (MP4, up to 30 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" style="display:none" onchange="onVideo(this)"></label>' +
       '<input id="wVideo" placeholder="…or paste a video link (https://…mp4)" value="' + esc(W.video || '') + '">' +
