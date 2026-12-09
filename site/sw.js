@@ -1,4 +1,4 @@
-const CACHE = 'freshhearth-v15';
+const CACHE = 'freshhearth-v16';
 const ASSETS = ['/', '/index.html'];
 
 self.addEventListener('install', e => {

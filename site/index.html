@@ -1400,7 +1400,16 @@ body.dark .cine{filter:none}
 .pcx .p-rate{color:#fff;opacity:.85}
 .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
 .pc-price small{display:block;font-size:.6rem;letter-spacing:1.6px;text-transform:uppercase;opacity:.75}.pc-price{font-family:'Anton',sans-serif;font-size:1.7rem;letter-spacing:1px;color:var(--ac);line-height:1}
-.pc-btns{display:flex;gap:.4rem}
+.pc-btns{display:flex;gap:.4rem;align-items:center}
+.qstep{display:inline-flex;align-items:center;border-radius:50px;overflow:hidden;flex:none}
+.qstep button{border:0;background:transparent;font:inherit;font-weight:800;cursor:pointer;width:34px;height:34px;font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.qstep span{min-width:1.6em;text-align:center;font-weight:800}
+.qstep.card{background:var(--ac);color:#2a1606}.qstep.card button{color:#2a1606}
+.qstep.card button:first-child{font-size:.9rem}
+.qstep.cart,.qstep.sum{background:var(--warm,#f3e7d6);color:var(--brown,#3b2314);border:1px solid rgba(0,0,0,.08)}
+.qstep.cart button,.qstep.sum button{color:var(--brown,#3b2314)}
+.qstep.sum button{width:30px;height:30px}
+.qstep.cart button:first-child,.qstep.sum button:first-child{font-size:.85rem}
 .pc-btn{border-radius:50px;padding:.55rem .9rem;font-weight:800;font-size:.78rem;font-family:inherit;cursor:pointer;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff}
 .pc-btn.solid{background:var(--ac);color:#2a1606;border-color:var(--ac)}.pc-btn:disabled{opacity:.6;cursor:not-allowed}
 .product-card.pcx.soldout{opacity:.7;filter:grayscale(.5)}
@@ -2043,7 +2052,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v15</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v16</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2771,16 +2780,14 @@ function productCard(p){
     ? '<button class="p-rate" onclick="openReviews(\'product\','+p.id+')"><span class="st">'+starsStr(rs.avg)+'</span> <b>'+rs.avg.toFixed(1)+'</b> <u>('+rs.n+')</u></button>'
     : '<button class="p-rate" onclick="openReviews(\'product\','+p.id+')"><u>☆ Be the first to review</u></button>';
   const avail = p.available !== false, pal = palFor(p);
-  const btns = avail
-    ? '<button class="pc-btn ghost" onclick="openCustomise('+p.id+')">Customise</button><button class="pc-btn solid" onclick="quickAdd('+p.id+')">+ Add</button>'
-    : '<button class="pc-btn ghost" disabled>Sold out</button>';
+  const btns = cardBtns(p);
   return '<div class="product-card pcx'+(avail?'':' soldout')+'" style="--c1:'+pal.c1+';--c2:'+pal.c2+';--ac:'+pal.ac+'">'
     +(function(){var g=ghostName(p.name);return '<div class="pc-ghost" style="white-space:pre;line-height:.92;font-size:'+Math.min(86,Math.floor(300/(g.n*0.5)))+'px">'+esc(g.text)+'</div>';})()
     +(p.badge?'<span class="pc-badge">'+esc(p.badge)+'</span>':'')
     +'<div class="pc-art" onclick="openCustomise('+p.id+')">'+cineArt(p,'c'+p.id,'card')+'</div>'
     +'<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div>'
     +'<div class="pc-desc">'+esc(p.desc)+'</div>'+rate
-    +'<div class="pc-foot"><div class="pc-price"><small>'+priceTag(p,false)+'</small>€'+shownPrice(p).toFixed(2)+'</div><div class="pc-btns">'+btns+'</div></div></div></div>';
+    +'<div class="pc-foot"><div class="pc-price"><small>'+priceTag(p,false)+'</small>€'+shownPrice(p).toFixed(2)+'</div><div class="pc-btns" id="pcb'+p.id+'">'+btns+'</div></div></div></div>';
 }
 function quickAdd(id){
   const p=PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
@@ -2978,28 +2985,69 @@ function setQty(n){if(n<1)return;customise.qty=n;renderCustomise();}
 function addToCart(){
   const p = currentProduct;
   if(sizeKeys(p).indexOf(customise.size)<0) customise.size=defSize(p);
-  const price = priceFor(p,customise.size) * customise.qty;
-  cart.push({
+  const unit = priceFor(p,customise.size), sz = sizeName(p,customise.size), nt = czNote();
+  const same = cart.find(function(i){ return i.productId===p.id && i.size===sz && (i.note||'')===(nt||''); });
+  if(same){
+    same.unit = lineUnit(same); same.qty += customise.qty; same.price = Math.round(same.unit*same.qty*100)/100;
+  } else cart.push({
     id: Date.now(),
     productId: p.id,
     name: p.name,
     emoji: p.emoji,
     bg: p.bg,
     shape: '',
-    size: sizeName(p,customise.size),
+    size: sz,
     qty: customise.qty,
-    note: czNote(),
-    price
+    note: nt,
+    unit: unit,
+    price: Math.round(unit*customise.qty*100)/100
   });
   updateCartCount();
+  refreshCard(p.id);
   bounceCart();
   closeOverlay('customiseOverlay');
   showToast(`${p.emoji} Added to cart!`);
 }
 
+function lineUnit(i){ return (i.unit!=null) ? Number(i.unit) : (i.qty ? i.price/i.qty : i.price); }
+function setLineQty(id,q){
+  const it = cart.find(function(i){return i.id===id;}); if(!it) return;
+  const pid = it.productId;
+  if(q<=0){ cart = cart.filter(function(i){return i.id!==id;}); }
+  else { it.unit = lineUnit(it); it.qty = q; it.price = Math.round(it.unit*q*100)/100; }
+  updateCartCount(); refreshCard(pid); refreshCartViews();
+}
+function productQty(pid){ return cart.reduce(function(s,i){return s+(i.productId===pid?i.qty:0);},0); }
+function cardDec(pid){
+  for(let k=cart.length-1;k>=0;k--){ if(cart[k].productId===pid){ setLineQty(cart[k].id, cart[k].qty-1); return; } }
+}
+function qtyStepper(minusJs,n,plusJs,cls){
+  return '<div class="qstep'+(cls?' '+cls:'')+'"><button onclick="'+minusJs+'" aria-label="One less">'+(n<=1?'🗑':'−')+'</button><span>'+n+'</span><button onclick="'+plusJs+'" aria-label="One more">+</button></div>';
+}
+function cardBtns(p){
+  if(p.available===false) return '<button class="pc-btn ghost" disabled>Sold out</button>';
+  const n = productQty(p.id);
+  return '<button class="pc-btn ghost" onclick="openCustomise('+p.id+')">Customise</button>'
+    + (n>0 ? qtyStepper('cardDec('+p.id+')', n, 'quickAdd('+p.id+')', 'card') : '<button class="pc-btn solid" onclick="quickAdd('+p.id+')">+ Add</button>');
+}
+function refreshCard(pid){
+  const el = document.getElementById('pcb'+pid); if(!el) return;
+  const p = PRODUCTS.find(function(x){return x.id===pid;}); if(p) el.innerHTML = cardBtns(p);
+}
+function refreshCartViews(){
+  const co = document.getElementById('cartOverlay');
+  if(co && co.classList.contains('open')) renderCart();
+  const ck = document.getElementById('checkoutOverlay');
+  if(ck && ck.classList.contains('open')){
+    if(!cart.length){ closeOverlay('checkoutOverlay'); showToast('Your cart is empty'); return; }
+    renderOrderSummaryPreview(); try{ updateCheckoutTotals(); }catch(e){}
+  }
+}
 function removeFromCart(id){
+  const it = cart.find(i=>i.id===id);
   cart = cart.filter(i=>i.id!==id);
   updateCartCount();
+  if(it) refreshCard(it.productId);
   renderCart();
 }
 
@@ -3010,7 +3058,7 @@ function cartTotal(){
 function updateCartCount(){
   try{ localStorage.setItem('fh-cart',JSON.stringify(cart)); }catch(e){}
   const el = document.getElementById('cartCount');
-  el.textContent = cart.length;
+  el.textContent = cart.reduce(function(s,i){return s+(i.qty||1);},0);
   cart.length > 0 ? el.classList.add('visible') : el.classList.remove('visible');
 }
 
@@ -3035,12 +3083,12 @@ function renderCart(){
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-meta">
-            Portion: ${item.size} · Qty: ${item.qty}
+            Portion: ${item.size}
             ${item.note?`<br>📝 ${item.note}`:''}
           </div>
           <div class="cart-item-row">
+            ${qtyStepper('setLineQty('+item.id+','+(item.qty-1)+')', item.qty, 'setLineQty('+item.id+','+(item.qty+1)+')', 'cart')}
             <span class="cart-item-price">€${item.price.toFixed(2)}</span>
-            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
           </div>
         </div>
       </div>
@@ -3091,9 +3139,10 @@ async function goCheckout(){
 function renderOrderSummaryPreview(){
   const el = document.getElementById('orderSummaryPreview');
   el.innerHTML = cart.map(i=>`
-    <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--warm)">
-      <span>${i.emoji} ${i.name} × ${i.qty}<br><span style="font-size:.75rem;color:var(--brown-lt)">${i.size}</span></span>
-      <span style="font-weight:700">€${i.price.toFixed(2)}</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.85rem;padding:.45rem 0;border-bottom:1px solid var(--warm)">
+      <span style="min-width:0;flex:1">${i.emoji} ${i.name}<br><span style="font-size:.75rem;color:var(--brown-lt)">${i.size}</span></span>
+      ${qtyStepper('setLineQty('+i.id+','+(i.qty-1)+')', i.qty, 'setLineQty('+i.id+','+(i.qty+1)+')', 'sum')}
+      <span style="font-weight:700;min-width:3.6em;text-align:right">€${i.price.toFixed(2)}</span>
     </div>
   `).join('');
 }
@@ -3742,7 +3791,7 @@ function goHome(){ window.scrollTo({top:0,behavior:'smooth'}); }
 // cart badge in bottom bar
 (function(){
   const orig = updateCartCount;
-  window.updateCartCount = function(){ orig(); const b=document.getElementById('cartCount2'); if(b){ b.textContent=cart.length; b.classList.toggle('visible', cart.length>0); } };
+  window.updateCartCount = function(){ orig(); const b=document.getElementById('cartCount2'); if(b){ b.textContent=cart.reduce(function(t,i){return t+(i.qty||1);},0); b.classList.toggle('visible', cart.length>0); } };
 })();
 // highlight bottom bar by scroll
 window.addEventListener('scroll', function(){
