@@ -239,7 +239,7 @@ input,select{font-family:inherit}
   </div>
 
   <div class="main">
-    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v10</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
+    <div class="mobtop"><span>🍞 FreshHearth Admin <small style="opacity:.5;font-size:.65rem">v11</small></span><span><a href="index.html" style="color:var(--text-md);font-size:.78rem;margin-right:.6rem">View shop</a><button onclick="doSignOut()">Sign out</button></span></div>
     <div id="page-products" style="display:none">
       <div class="topbar"><div class="page-title">Products</div>
         <div class="topbar-right"><div class="live-badge"><div class="live-dot"></div>Live on shop</div><a class="refresh-btn" href="index.html" target="_blank" style="text-decoration:none">View shop ↗</a></div></div>
@@ -651,7 +651,7 @@ function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g, m=>({'&':'&amp;
 
 /* ================= PRODUCTS ================= */
 let PRODS = [];
-const CAT_EMOJI = {chicken:'🐔', mutton:'🐑', veg:'🥦', mains:'🍛', dessert:'🍮'};
+const CAT_EMOJI = {chicken:'🐔', veg:'🥦', mains:'🍛', dessert:'🍮'};
 const BADGES = ['', 'New', 'Bestseller', 'Popular', 'Hot 🌶️', 'Premium', 'Vegan', 'Limited'];
 
 async function loadProducts() {
@@ -695,7 +695,7 @@ async function delProduct(id) {
 
 /* ---- wizard ---- */
 let W = null;
-const PATTY_CATS_A = ['chicken', 'mutton', 'veg'];
+const PATTY_CATS_A = ['chicken', 'veg'];
 function portionsFrom(p) {
   if (!p) return { half: false, full: true, pHalf: '', pFull: '' };
   const h = p.price_half, f = p.price_full;
@@ -745,16 +745,15 @@ function readStep2() {
   W.available = document.getElementById('wAvail').checked;
   const wv = document.getElementById('wVideo'); if (wv) W.video = wv.value.trim();
 }
-function pickCat(c) { W.category = c; const cu = document.getElementById('wCustomCat'); if (cu) cu.value = ''; drawWiz(); }
+function pickCat(c) { W.category = c; drawWiz(); }
 function drawWiz() {
   const box = document.getElementById('wizBox');
   const title = W.id ? 'Edit product' : 'Add product';
   let h = '<h3>' + title + '</h3><div class="steps">Step ' + W.step + ' of 3 · ' + ['Category', 'Details', 'Confirm'][W.step - 1] + '</div>';
   if (W.step === 1) {
-    const cats = ['chicken', 'mutton', 'veg'];
-    PRODS.forEach(p => { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
-    h += '<div class="chips">' + cats.map(c => '<button class="chip' + (W.category === c ? ' on' : '') + '" onclick="pickCat(\'' + esc(c) + '\')">' + (CAT_EMOJI[c] || '🍞') + ' ' + esc(c.charAt(0).toUpperCase() + c.slice(1)) + '</button>').join('') + '</div>' +
-      '<div class="fld"><label>Or type a new category (e.g. Dessert, Drinks)</label><input id="wCustomCat" placeholder="New category" value="' + (['chicken','mutton','veg'].indexOf(W.category) < 0 && cats.indexOf(W.category) < 0 ? esc(W.category) : '') + '"></div>' +
+    const cats = ['chicken', 'veg'];
+    h += '<p style="color:var(--text-md);font-size:.88rem;margin:.2rem 0 .8rem">Which category is this product in?</p>' +
+      '<div class="chips">' + cats.map(c => '<button class="chip' + (W.category === c ? ' on' : '') + '" onclick="pickCat(\'' + c + '\')">' + (CAT_EMOJI[c] || '🍞') + ' ' + c.charAt(0).toUpperCase() + c.slice(1) + '</button>').join('') + '</div>' +
       '<div class="err" id="wErr">' + esc(W.err) + '</div><div class="mfoot"><button class="btn btn-ghost" onclick="closeWiz()">Cancel</button><button class="btn btn-gold" onclick="step1Next()">Next →</button></div>';
   } else if (W.step === 2) {
     h += '<label class="photobox" id="pbox">' + (W.photo ? '<img src="' + W.photo + '" alt="">' : '📷 Tap to add a photo<br><small>(optional – emoji is used if none)</small>') + '<input type="file" accept="image/*" style="display:none" onchange="onPhoto(this)"></label>' +
@@ -785,9 +784,7 @@ function drawWiz() {
   box.innerHTML = h;
 }
 function step1Next() {
-  const cu = document.getElementById('wCustomCat').value.trim().toLowerCase();
-  if (cu) W.category = cu;
-  if (!W.category) { W.err = 'Pick a category or type a new one'; drawWiz(); return; }
+  if (!W.category) { W.err = 'Please pick Chicken or Veg'; drawWiz(); return; }
   W.err = ''; W.step = 2; drawWiz();
 }
 function step2Next() {

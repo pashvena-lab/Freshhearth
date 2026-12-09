@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="description" content="FreshHearth – order freshly made chicken, mutton and veg patties, butter chicken, biryani, roast chicken and Kashmiri firni online in Ireland. Cash on delivery or Revolut.">
+<meta name="description" content="FreshHearth – order freshly made chicken and veg patties, butter chicken, biryani, roast chicken and Kashmiri firni online in Ireland. Cash on delivery or Revolut.">
 <title>FreshHearth | Fresh Patties, Biryani & Curries in Ireland</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1941,7 +1941,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 <div class="search-wrap">
   <div class="search-bar">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Search for chicken, mutton, veg..." oninput="handleSearch(this.value)">
+    <input type="text" id="searchInput" placeholder="Search for chicken, veg, butter chicken..." oninput="handleSearch(this.value)">
     <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
   </div>
 </div>
@@ -1953,7 +1953,6 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
   <div class="cat-pills" id="catPills">
     <button class="cat-pill active" onclick="filterCat('all',this)">🍽️ All</button>
     <button class="cat-pill" onclick="filterCat('chicken',this)">🐔 Chicken</button>
-    <button class="cat-pill" onclick="filterCat('mutton',this)">🐑 Mutton</button>
     <button class="cat-pill" onclick="filterCat('veg',this)">🥦 Veg</button>
   </div>
 
@@ -2022,7 +2021,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v10</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v11</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -2355,13 +2354,13 @@ let PRODUCTS = [
     emoji:'🌿', bg:'#FFF8EE', accent:'#B04020', theme:'theme-chicken'
   },
   {
-    id:4, category:'mutton', name:'Classic Mutton Patty',
+    id:4, category:'chicken', name:'Classic Mutton Patty',
     desc:'Traditional Irish-spiced slow-cooked mutton',
     basePrice:4.20, badge:'Premium',
     emoji:'🐑', bg:'#F5ECE0', accent:'#5C3A28', theme:'theme-mutton'
   },
   {
-    id:5, category:'mutton', name:'Peppered Mutton Patty',
+    id:5, category:'chicken', name:'Peppered Mutton Patty',
     desc:'Bold black pepper & mutton in buttery pastry',
     basePrice:4.50, badge:'Rich',
     emoji:'🥩', bg:'#EEE4D8', accent:'#5C3A28', theme:'theme-mutton'
@@ -2393,7 +2392,7 @@ const CAT_STYLE = {
   mains:{theme:'theme-chicken',bg:'#FFF1E0',accent:'#B04020',emoji:'🍛',label:'Mains'},
   dessert:{theme:'theme-veg',bg:'#FDEBF0',accent:'#B0486A',emoji:'🍮',label:'Desserts'}
 };
-const PATTY_CATS=['chicken','mutton','veg'];
+const PATTY_CATS=['chicken','veg'];
 function isPatty(p){ return PATTY_CATS.indexOf(p.category)>=0; }
 function hasPortions(p){ return p.priceHalf!=null||p.priceFull!=null; }
 function priceFor(p,k){
@@ -2424,7 +2423,7 @@ function catLabel(c){ const l = catStyle(c).label; return l || (c.charAt(0).toUp
 function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function mapProduct(r){
   const st = catStyle(r.category);
-  return { id:r.id, category:r.category, name:r.name, desc:r.description||'', basePrice:Number(r.base_price)||0, priceHalf:(r.price_half==null?null:Number(r.price_half)), priceFull:(r.price_full==null?null:Number(r.price_full)),
+  return { id:r.id, category:(r.category==='mutton'?'chicken':r.category), name:r.name, desc:r.description||'', basePrice:Number(r.base_price)||0, priceHalf:(r.price_half==null?null:Number(r.price_half)), priceFull:(r.price_full==null?null:Number(r.price_full)),
     badge:r.badge||'', ingredients:r.ingredients||'', allergens:r.allergens||'', emoji:r.emoji||st.emoji, photo:r.photo||null, video:r.video_url||((/butter/i.test(r.name||'')&&!r.photo)?'videos/butter-chicken-pour.mp4':null), available:r.available!==false,
     bg:st.bg, accent:st.accent, theme:st.theme };
 }
@@ -2689,7 +2688,7 @@ function cineRender(dir){
   gh.textContent=gn.text; gh.style.whiteSpace='pre'; gh.style.textAlign='center'; gh.style.lineHeight='.92';
   gh.style.fontSize='min('+Math.min(38,(92/(gn.n*0.5))).toFixed(1)+'vw,24rem)';
   const chips=(p.ingredients||'').split(',').map(function(x){return x.trim();}).filter(Boolean).slice(0,3);
-  document.getElementById('cCopy').innerHTML='<div class="c-idx">'+String(CINE.i+1).padStart(2,'0')+'<i></i>'+esc(catLabel(p.category).toUpperCase())+(isPatty(p)?' PATTY':'')+(p.badge?' · '+esc(p.badge).toUpperCase():'')+'</div>'
+  document.getElementById('cCopy').innerHTML='<div class="c-idx">'+String(CINE.i+1).padStart(2,'0')+'<i></i>'+esc(catLabel(p.category).toUpperCase())+(/patt/i.test(p.name||'')?' PATTY':'')+(p.badge?' · '+esc(p.badge).toUpperCase():'')+'</div>'
     +'<h1 class="c-name">'+esc(p.name)+'</h1><div class="c-tag">'+tagFor(p)+'</div><p class="c-desc">'+esc(p.desc)+'</p>'
     +(chips.length?'<div class="c-chips">'+chips.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':'')
     +'<div class="c-price"><small>'+priceTag(p,true)+'</small><b>€'+shownPrice(p).toFixed(2)+'</b></div>';
@@ -2783,7 +2782,7 @@ function renderCatPills(){
 function renderFooterCats(){
   const el = document.getElementById('footCats'); if(!el) return;
   const cats = []; PRODUCTS.forEach(p=>{ if(cats.indexOf(p.category)<0) cats.push(p.category); });
-  el.innerHTML = cats.map(c=>'<button class="fl" onclick="footCat(\''+esc(c)+'\')">'+esc(catLabel(c))+(PATTY_CATS.indexOf(c)>=0?' patties':'')+'</button>').join('');
+  el.innerHTML = cats.map(c=>'<button class="fl" onclick="footCat(\''+esc(c)+'\')">'+esc(catLabel(c))+'</button>').join('');
 }
 function footCat(c){
   currentFilter=c; renderCatPills(); renderProducts(); goTo('menuSection');
