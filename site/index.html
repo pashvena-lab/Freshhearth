@@ -1922,7 +1922,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
   </div>
   <div class="install-actions">
     <button class="btn-primary" id="installActionBtn" onclick="installApp()">📲 Install App</button>
-    <button class="btn-primary" style="background:var(--warm);color:var(--brown);flex:.6" onclick="dismissInstallPrompt()">Not now</button>
+    <button class="btn-primary" style="background:var(--warm);color:var(--brown);flex:.6" onclick="fhInstallNotNow()">Not now</button>
   </div>
 </div>
 
@@ -2068,7 +2068,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v23</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v25</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -4285,7 +4285,7 @@ function hideWelcomeScreen(){
   ws.classList.add('hidden');
   setTimeout(()=>{ ws.style.display='none'; }, 400);
   // Show install prompt after 5 seconds
-  setTimeout(function(){ if(typeof fhBusy==='function' && fhBusy()) return; showInstallPrompt(); }, 5000);
+  /* install pop-up timing is handled by the v19 scheduler (phones only, never over other pop-ups) */
 }
 
 async function doWelcomeLogin(){
@@ -5166,6 +5166,8 @@ installApp=function(){
   });
   FH_BIP=null; try{ deferredInstallPrompt=null; }catch(e){} try{ deferredPrompt=null; }catch(e){}
 };
+function fhInstallNotNow(){ localStorage.setItem('fh-install-snooze',String(Date.now()+30*60*1000)); dismissInstallPrompt(); }
+function fhSnoozed(){ return Date.now() < Number(localStorage.getItem('fh-install-snooze')||0); }
 dismissInstallPrompt=function(){ document.getElementById('installPrompt').classList.remove('show'); var a=document.getElementById('iosArrow'); if(a) a.remove(); };
 function fhIosArrow(where){
   var a=document.getElementById('iosArrow'); if(a) a.remove();
@@ -5174,11 +5176,12 @@ function fhIosArrow(where){
 }
 dismissInstall=dismissInstallPrompt;
 window.addEventListener('appinstalled',function(){ localStorage.setItem('fh-installed','1'); var pr=document.getElementById('installPrompt'); if(pr) pr.classList.remove('show'); });
-function fhBusy(){ return !!document.querySelector('.overlay.open,#peek.on') || (document.getElementById('aspanel')||{classList:{contains:function(){return false;}}}).classList.contains('on'); }
+function fhPhone(){ return (window.matchMedia&&matchMedia('(pointer:coarse)').matches) && Math.min(screen.width,screen.height)<900; }
+function fhBusy(){ return !fhPhone() || !!document.querySelector('.overlay.open,#peek.on,.closed-overlay.show,#welcomeScreen:not(.hidden)') || (document.getElementById('aspanel')||{classList:{contains:function(){return false;}}}).classList.contains('on'); }
 (function(){
   if(fhInstalled()) return;
-  var first=setTimeout(function tick(){ if(!fhInstalled() && !document.hidden && !fhBusy()) showInstallPrompt(); },20000);
-  setInterval(function(){ if(!fhInstalled() && !document.hidden && !fhBusy()) showInstallPrompt(); },180000);
+  var first=setTimeout(function tick(){ if(!fhInstalled() && !document.hidden && !fhBusy() && !fhSnoozed()) showInstallPrompt(); },20000);
+  setInterval(function(){ if(!fhInstalled() && !document.hidden && !fhBusy() && !fhSnoozed()) showInstallPrompt(); },180000);
 })();
 
 /* ================= v19: push notifications ================= */
@@ -5217,7 +5220,7 @@ async function fhRefreshPush(){
 window.addEventListener('load',function(){
   setTimeout(fhRefreshPush,4000);
   if(fhInstalled()) setTimeout(fhAskNotify,8000);
-  else if(!fhIsIOS()) setTimeout(fhAskNotify,90000);
+  else if(!fhIsIOS() && fhPhone()) setTimeout(fhAskNotify,90000);
 });
 
 /* open a dish from a notification link like /?dish=12 */
