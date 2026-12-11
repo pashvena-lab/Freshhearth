@@ -1754,7 +1754,7 @@ body.dark .locbar{background:#140D07;border-color:rgba(255,255,255,.08)}
 .bbar .badge.visible{display:flex}
 body{padding-bottom:74px}
 @media(max-width:899px){.call-fab{display:none!important}}
-.wa-fab{bottom:calc(74px + 5rem)!important}
+.wa-fab{bottom:calc(74px + env(safe-area-inset-bottom) + 12px)!important}
 .call-fab{bottom:calc(74px + 1.2rem)!important}
 .drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s}
 .drawer-bg.open{opacity:1;pointer-events:all}
@@ -2068,7 +2068,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v25</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v26</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -4962,7 +4962,7 @@ if('serviceWorker' in navigator){
 @keyframes czsDust{0%{opacity:0;transform:translateY(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-120%) translateX(20px)}}
 @media (prefers-reduced-motion:reduce){.czc video,.czc::before,.czc::after,.czc-cap,.czs-bg,.czs-light,.czs-cam,.czs-steam i,.czs-dust b{animation:none}}
 /* ===== v19: Ask FreshHearth assistant ===== */
-#asfab{position:fixed;left:1.25rem;bottom:calc(74px + 5rem);z-index:99;height:46px;padding:0 1rem 0 .8rem;border-radius:23px;border:0;background:#2C1810;color:#FFD08A;font:700 .9rem/1 inherit;font-family:inherit;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer}
+#asfab{position:fixed;left:1.25rem;bottom:calc(74px + env(safe-area-inset-bottom) + 15px);z-index:99;height:46px;padding:0 1rem 0 .8rem;border-radius:23px;border:0;background:#2C1810;color:#FFD08A;font:700 .9rem/1 inherit;font-family:inherit;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer}
 #asfab span{color:#fff}
 @media(min-width:900px){#asfab{left:auto;right:1.25rem;bottom:calc(5.4rem + 62px)}}
 #aspanel{position:fixed;right:16px;bottom:16px;z-index:1200;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 100px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -12px rgba(30,15,5,.5);display:none;flex-direction:column;overflow:hidden;color:#2C1810}
