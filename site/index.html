@@ -1874,6 +1874,26 @@ body.xmas .xm-tree{display:block;position:fixed;z-index:101;pointer-events:none;
 .xm-tree .b:nth-of-type(2n){animation-delay:.6s}.xm-tree .b:nth-of-type(3n){animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){body.xmas .xm-sleigh{display:none}.xm-tree .glow,.xm-tree .b{animation:none}}
 
+
+/* ===== v32: build-your-own tiramisu ===== */
+.tb-card{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#4a2b16,#1b0f09 75%);color:#fbf1e2;display:flex;flex-direction:column;cursor:pointer;min-height:100%;box-shadow:0 10px 26px rgba(27,15,9,.25)}
+.tb-card .art{padding:1.2rem 1rem .2rem;display:grid;place-items:center}
+.tb-card .art svg{width:86%;max-width:260px;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.tb-card .bd{padding:.3rem 1.1rem 1.1rem}
+.tb-card .new{position:absolute;left:12px;top:12px;background:#E0A030;color:#2a1408;font-weight:800;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;padding:.3rem .6rem}
+.tb-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;line-height:1.1}
+.tb-card h3 i{color:#E0A030}
+.tb-card p{font-size:.84rem;opacity:.75;margin:.35rem 0 .7rem;line-height:1.4}
+.tb-card .row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.tb-card .from small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.tb-card .from b{font-size:1.3rem}
+.tb-card .go{background:#E0A030;color:#2a1408;border:0;border-radius:30px;padding:.65rem 1rem;font-weight:800;font-size:.85rem;cursor:pointer}
+#tbOverlay{position:fixed;inset:0;z-index:8600;background:rgba(10,6,3,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#tbOverlay.open{opacity:1;pointer-events:auto}
+#tbOverlay .sheet{width:100%;max-width:600px;height:94vh;height:94dvh;border-radius:22px 22px 0 0;overflow:hidden;background:#1b0f09;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1.05);box-shadow:0 -20px 50px rgba(0,0,0,.4)}
+#tbOverlay.open .sheet{transform:none}
+#tbOverlay iframe{width:100%;height:100%;border:0;display:block;background:#1b0f09}
+@media(min-width:700px){#tbOverlay{align-items:center}#tbOverlay .sheet{height:90vh;border-radius:22px}}
 /* ===== FreshHearth box (v28: 4 = 20%, 6 = 25%, 8 = 30% off) ===== */
 .fhtiers{display:flex;justify-content:center;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
 .fhtiers span{background:#C4552E;color:#fff;border-radius:12px;padding:.35rem .7rem;font-size:.72rem;line-height:1.15;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)}
@@ -2266,7 +2286,7 @@ body.xmas .xm-tree{display:block;position:fixed;z-index:101;pointer-events:none;
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v31</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v32</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -3303,7 +3323,7 @@ function renderCart(){
   el.innerHTML = `
     ${cart.map(item=>`
       <div class="cart-item">
-        <div class="cart-item-img">${smallSVG(PRODUCTS.find(p=>p.id===item.productId))}</div>
+        <div class="cart-item-img">${item.img?`<img src="${item.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:smallSVG(PRODUCTS.find(p=>p.id===item.productId))}</div>
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-each">€${lineUnit(item).toFixed(2)} each${item.qty>1?` <span>× ${item.qty} = €${item.price.toFixed(2)}</span>`:''}</div>
@@ -5537,7 +5557,7 @@ function fhSlots(){ var a=[]; cart.forEach(function(it){ for(var q=0;q<(it.qty||
 function fhTrayHTML(slots){
   var shown=Math.max(FH_MIN_SLOTS, Math.ceil(slots.length/3)*3), h='';
   for(var i=0;i<shown;i++){ var sl=slots[i];
-    if(sl){ var p=PRODUCTS.find(function(x){return x.id===sl.pid;});
+    if(sl){ var p=PRODUCTS.find(function(x){return x.id===sl.pid;})||fhLineProd(sl.line);
       h+='<div class="fhslot"><div class="fhmini">'+fhPic(p)+'</div><button class="fhrm" aria-label="Remove one" onclick="fhRemove('+sl.line+')">−</button></div>';
     } else h+='<div class="fhslot"><span class="mk">freshhearth</span></div>';
   }
@@ -5559,6 +5579,7 @@ function renderBox(){
   fhTierNow=key;
   if(!n){ fhClosePop(); clearTimeout(fhRemindTimer); }
 }
+function fhLineProd(lineId){ var it=cart.find(function(i){return i.id===lineId;})||{}; return {id:it.productId,photo:it.img,emoji:it.emoji||'🍰',bg:it.bg||'#f3dcc4'}; }
 function fhRemove(lineId){ fhHold(); var it=cart.find(function(i){return i.id===lineId;}); if(it) setLineQty(lineId,(it.qty||1)-1); }
 function fhBump(el){ if(!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(function(){el.classList.remove('bump')},300); }
 function fhInView(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.width>0 && r.bottom>0 && r.top<innerHeight; }
@@ -5689,6 +5710,50 @@ function fhConfetti(){
     ],{duration: W2<700 ? 7500 : 11000, easing:'linear'}).onfinish=function(){ setTimeout(fly,26000+Math.random()*12000); };
   }
   setTimeout(fly,3500);
+})();
+</script>
+
+<script>
+/* ===== v32: build-your-own tiramisu (builder lives in tiramisu.html, opened in a sheet) ===== */
+var TB_FROM=6.99, TB_ART='<svg viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="tbG" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,.22)"/><stop offset=".15" stop-color="rgba(255,255,255,.04)"/><stop offset="1" stop-color="rgba(255,255,255,.14)"/></linearGradient></defs><ellipse cx="120" cy="165" rx="110" ry="9" fill="rgba(0,0,0,.45)"/><polygon points="30,30 210,30 226,46 14,46" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)"/><rect x="14" y="46" width="212" height="112" rx="6" fill="rgba(255,255,255,.04)"/><rect x="17" y="138" width="206" height="18" fill="#2a1c18"/><g fill="#efe8dc"><circle cx="30" cy="146" r="2"/><circle cx="70" cy="150" r="1.6"/><circle cx="120" cy="144" r="2.2"/><circle cx="160" cy="151" r="1.5"/><circle cx="200" cy="146" r="2"/></g><path d="M17 125 Q26 121 35 125 T53 125 T71 125 T89 125 T107 125 T125 125 T143 125 T161 125 T179 125 T197 125 T215 125 T223 125V138H17Z" fill="#fbf3e2"/><rect x="17" y="106" width="206" height="19" fill="#c77c3c"/><g fill="#8f4f20"><circle cx="40" cy="113" r="2"/><circle cx="90" cy="118" r="2.2"/><circle cx="140" cy="111" r="1.8"/><circle cx="185" cy="117" r="2"/></g><path d="M17 93 Q26 89 35 93 T53 93 T71 93 T89 93 T107 93 T125 93 T143 93 T161 93 T179 93 T197 93 T215 93 T223 93V106H17Z" fill="#fbf3e2"/><rect x="17" y="74" width="206" height="19" fill="#6b3f1e"/><g fill="#c48a52" stroke="#8e5a2c" stroke-width=".8"><rect x="19" y="76" width="38" height="15" rx="7"/><rect x="60" y="76" width="38" height="15" rx="7"/><rect x="101" y="76" width="38" height="15" rx="7"/><rect x="142" y="76" width="38" height="15" rx="7"/><rect x="183" y="76" width="38" height="15" rx="7"/></g><path d="M17 62 Q26 58 35 62 T53 62 T71 62 T89 62 T107 62 T125 62 T143 62 T161 62 T179 62 T197 62 T215 62 T223 62V74H17Z" fill="#fbf3e2"/><rect x="17" y="58" width="206" height="5" fill="#5b3622"/><rect x="14" y="46" width="212" height="112" rx="6" fill="url(#tbG)" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/><path d="M24 56V148" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>';
+function tbCardHTML(){
+  return '<div class="tb-card" onclick="openTira()" data-peek="tiramisu" role="button" aria-label="Build your own tiramisu"><span class="new">New · Build yours</span><div class="art">'+TB_ART+'</div>'
+   +'<div class="bd"><h3>Build your own <i>tiramisu</i></h3><p>Pick a box, then stack your layers: coffee sponge, mascarpone, Oreo, Biscoff and more. Made fresh, exactly how you build it.</p>'
+   +'<div class="row"><div class="from"><small>From</small><b>€'+TB_FROM.toFixed(2)+'</b></div><button class="go" onclick="event.stopPropagation();openTira()">Build yours →</button></div></div></div>';
+}
+function openTira(){
+  var o=document.getElementById('tbOverlay');
+  if(!o){ o=document.createElement('div'); o.id='tbOverlay'; o.innerHTML='<div class="sheet"><iframe id="tbFrame" title="Build your tiramisu" src="tiramisu.html"></iframe></div>';
+    o.addEventListener('click',function(e){ if(e.target===o) closeTira(); }); document.body.appendChild(o); void o.offsetWidth; }
+  o.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeTira(){ var o=document.getElementById('tbOverlay'); if(o) o.classList.remove('open'); document.body.style.overflow=''; }
+window.addEventListener('message',function(e){
+  var f=document.getElementById('tbFrame'); if(!f || e.source!==f.contentWindow || !e.data) return;
+  var d=e.data;
+  if(d.type==='fh-tira-close'){ closeTira(); return; }
+  if(d.type!=='fh-tira-add') return;
+  var note='Layers (bottom → top): '+d.layers.map(function(n,i){return (i+1)+'. '+n;}).join(', ')+(d.topping?' · Topping: '+d.topping:'');
+  var size=d.size+' box', unit=Math.round(Number(d.price)*100)/100;
+  var same=cart.find(function(i){ return i.productId==='tiramisu' && i.size===size && i.note===note; });
+  if(same){ same.unit=lineUnit(same); same.qty+=1; same.price=Math.round(same.unit*same.qty*100)/100; }
+  else cart.push({id:Date.now(),productId:'tiramisu',name:'Build-your-own Tiramisu',emoji:'🍰',bg:'#3b2414',shape:'',size:size,qty:1,note:note,unit:unit,price:unit,img:d.img});
+  closeTira();
+  setTimeout(function(){
+    try{ fhFlyFrom({id:'tiramisu',photo:d.img,emoji:'🍰',bg:'#3b2414'},1); }catch(err){}
+    updateCartCount(); try{ bounceCart(); }catch(err){} try{ showToast('🍰 Your tiramisu is in the box!'); }catch(err){}
+  },350);
+});
+(function(){
+  var orig=renderProducts;
+  renderProducts=function(){
+    var r=orig.apply(this,arguments);
+    try{ var q=document.getElementById('searchInput'); if(q && q.value.trim()) return r;
+      if(currentFilter==='all' || currentFilter==='veg'){ var g=document.getElementById('productGrid'); if(g && !g.querySelector('.tb-card')){
+        if(currentFilter==='veg') g.insertAdjacentHTML('afterbegin',tbCardHTML()); else g.insertAdjacentHTML('beforeend',tbCardHTML()); } }
+    }catch(e){}
+    return r;
+  };
 })();
 </script>
 </body>

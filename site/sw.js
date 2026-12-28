@@ -1,5 +1,5 @@
-const CACHE = 'freshhearth-v31';
-const ASSETS = ['/', '/index.html', '/icon.png', '/icon-192.png', '/manifest.json'];
+const CACHE = 'freshhearth-v32';
+const ASSETS = ['/', '/index.html', '/icon.png', '/icon-192.png', '/manifest.json', '/tiramisu.html'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

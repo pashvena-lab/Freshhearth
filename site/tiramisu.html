@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0f09">
+<meta name="claude:search" content="FreshHearth build-your-own tiramisu: pick a medium or large rectangle box, then add layers one by one (coffee sponge, mascarpone cream, Oreo, Biscoff and more) and watch each layer drop into a see-through box, finish with cocoa, and order on WhatsApp.">
+<title>FreshHearth — Build your tiramisu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
+<style>
+:root{--bg:#1b0f09;--card:#28170e;--card2:#33200f;--cream:#fbf1e2;--mute:rgba(251,241,226,.6);--gold:#e0a030;--line:rgba(251,241,226,.12);--red:#c4552e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 1rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .3rem;max-width:560px;margin:0 auto}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.logo i{color:var(--cream)}
+.ver{font-size:.68rem;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:.2rem .55rem}
+h1{font-family:'Playfair Display',serif;font-size:1.9rem;line-height:1.05;margin-top:.4rem}
+h1 i{color:var(--gold)}
+.lead{color:var(--mute);font-size:.88rem;margin-top:.3rem}
+
+/* stage */
+.stage{position:sticky;top:calc(.4rem + env(safe-area-inset-top));z-index:5;margin-top:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.45);border-radius:22px;background:radial-gradient(90% 70% at 50% 40%,#3b2414,#1f120a 75%);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.stage .cap{position:absolute;left:0;right:0;bottom:.7rem;text-align:center;font-size:.8rem;color:var(--mute);pointer-events:none}
+.stage .cap b{color:var(--gold)}
+.count{position:absolute;right:.8rem;top:.8rem;font-size:.72rem;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:20px;padding:.25rem .6rem}
+
+/* steps */
+.sec{margin-top:1.1rem}
+.sec h2{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.sec h2 span{letter-spacing:0;text-transform:none;font-size:.78rem;color:var(--gold)}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.55rem}
+.size{border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);padding:.75rem .8rem;text-align:left;display:flex;gap:.7rem;align-items:center;transition:box-shadow .2s,background .2s}
+.size.on{background:var(--card2);box-shadow:inset 0 0 0 2px var(--gold)}
+.size .bx{flex:0 0 auto;border:2px solid rgba(251,241,226,.55);border-radius:4px;background:linear-gradient(#f3e3c6 0 30%,#6b3f22 30% 45%,#f3e3c6 45% 70%,#b07a45 70%)}
+.size .t b{display:block;font-size:.98rem}
+.size .t small{color:var(--mute);font-size:.75rem}
+.size .t em{font-style:normal;color:var(--gold);font-weight:700;font-size:.9rem}
+.tabs{display:flex;gap:.4rem;margin-top:.55rem}
+.tab{border-radius:30px;padding:.5rem .95rem;font-size:.85rem;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.tab.on{background:var(--cream);color:var(--bg);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem .4rem;margin-top:.7rem}
+.ing{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.72rem;line-height:1.15;text-align:center;color:var(--cream);position:relative}
+.ing .sw{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.1),0 6px 12px rgba(0,0,0,.35);transition:transform .2s}
+.ing:active .sw{transform:scale(.9)}
+.ing .pl{position:absolute;right:8px;top:-2px;font-size:.6rem;font-weight:700;background:var(--gold);color:#2a1408;border-radius:10px;padding:.05rem .35rem}
+.ing.dis{opacity:.35;pointer-events:none}
+.ing.on .sw{box-shadow:0 0 0 3px var(--gold),0 6px 12px rgba(0,0,0,.35)}
+.list{list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.35rem}
+.list li{display:flex;align-items:center;gap:.6rem;background:var(--card);border-radius:12px;padding:.45rem .55rem;font-size:.86rem;animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.list .n{width:22px;height:22px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:.7rem;color:var(--gold);font-weight:700;flex:0 0 auto}
+.list .d{width:22px;height:14px;border-radius:4px;flex:0 0 auto}
+.list .x{margin-left:auto;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.07);font-size:.9rem}
+.list .empty{justify-content:center;color:var(--mute);background:none;box-shadow:inset 0 0 0 1px dashed var(--line);border:1px dashed var(--line)}
+.tools{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.tools button{border-radius:30px;padding:.5rem .9rem;font-size:.8rem;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.note{margin-top:1rem;color:var(--mute);font-size:.78rem;line-height:1.5}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(transparent,var(--bg) 30%);padding:1.2rem 1rem calc(.8rem + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:.8rem}
+.bar .p{flex:0 0 auto}
+.bar .p small{display:block;color:var(--mute);font-size:.72rem}
+.bar .p b{font-family:'Playfair Display',serif;font-size:1.45rem}
+.bar a{flex:1;text-align:center;background:var(--red);color:#fff;text-decoration:none;border-radius:16px;padding:.95rem;font-weight:700;font-size:.95rem;box-shadow:0 10px 24px rgba(196,85,46,.35);transition:opacity .2s}
+.bar a[aria-disabled=true]{opacity:.4;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(1rem + env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;z-index:30;background:var(--cream);color:var(--bg);border-radius:30px;padding:.55rem 1rem;font-size:.85rem;font-weight:700;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){h1{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<header><div class="logo">Fresh<i>Hearth</i></div><span class="ver" id="ver">Test T1</span><button id="tbClose" aria-label="Close" style="display:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);font-size:1.1rem">✕</button></header>
+<div class="wrap">
+  <h1>Build your <i>tiramisu</i></h1>
+  <p class="lead">Pick a box, then add layers from the bottom up. We make it fresh, exactly how you built it.</p>
+
+  <div class="stage">
+    <svg id="svg" viewBox="0 0 360 300" aria-label="Your tiramisu box"></svg>
+    <div class="count" id="count">0 / 6 layers</div>
+    <div class="cap" id="cap">Tap a layer below to start your tiramisu</div>
+  </div>
+
+  <div class="sec">
+    <h2>1 · Choose your box</h2>
+    <div class="sizes" id="sizes"></div>
+  </div>
+
+  <div class="sec">
+    <h2>2 · Add your layers <span id="left"></span></h2>
+    <div class="tabs"><button class="tab on" data-t="layer">Layers</button><button class="tab" data-t="top">Topping</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="tools"><button id="undo">↶ Undo</button><button id="classic">☕ Classic recipe</button><button id="clear">Start again</button></div>
+  </div>
+
+  <div class="sec">
+    <h2>Your tiramisu · top to bottom</h2>
+    <ul class="list" id="list"></ul>
+  </div>
+  <p class="note">Every tiramisu is made fresh to order and chilled before delivery. Contains milk, eggs and gluten; Oreo, Biscoff and pistachio add more allergens.</p>
+</div>
+
+<div class="bar"><div class="in"><div class="p"><small id="barS">Medium box</small><b id="price">€0.00</b></div><a id="order" href="#" target="_blank" rel="noopener" aria-disabled="true">Add a layer to order</a></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- menu (test prices — change to yours) ---------- */
+var SIZES={
+  medium:{name:'Medium',sub:'Rectangle box · up to 6 layers',price:6.99,max:6,w:230,h:150},
+  large:{name:'Large',sub:'Rectangle box · up to 8 layers',price:9.99,max:8,w:290,h:180}
+};
+var ING={
+  sponge:{name:'Coffee sponge',kind:'sponge',c1:'#b9814a',c2:'#7c4a22',extra:0},
+  cream:{name:'Mascarpone cream',kind:'cream',c1:'#fbf3e2',c2:'#efe0c4',extra:0},
+  oreo:{name:'Oreo crushed',kind:'crumb',c1:'#2a1c18',c2:'#f4efe6',extra:0},
+  biscoff:{name:'Biscoff crushed',kind:'crumb',c1:'#c77c3c',c2:'#8f4f20',extra:0},
+  nutella:{name:'Nutella',kind:'smooth',c1:'#5a3519',c2:'#7a4a26',extra:.5},
+  strawberry:{name:'Strawberry',kind:'fruit',c1:'#f6d6da',c2:'#d8323f',extra:.5},
+  pistachio:{name:'Pistachio crumble',kind:'crumb',c1:'#a9c46a',c2:'#6f8f36',extra:.5},
+  choc:{name:'Choc shavings',kind:'crumb',c1:'#3b2112',c2:'#6b3f22',extra:0},
+  cocoa:{name:'Cocoa powder',kind:'dust',c1:'#5b3622',c2:'#3d2214',extra:0,top:true},
+  biscoffdrizzle:{name:'Biscoff drizzle',kind:'drizzle',c1:'#c77c3c',c2:'#e7a45e',extra:.5,top:true},
+  chocdrizzle:{name:'Chocolate drizzle',kind:'drizzle',c1:'#3b2112',c2:'#5a3519',extra:0,top:true},
+  sugar:{name:'Icing sugar',kind:'dust',c1:'#ffffff',c2:'#f1ece4',extra:0,top:true}
+};
+var LAYER_KEYS=['sponge','cream','oreo','biscoff','nutella','strawberry','pistachio','choc'];
+var TOP_KEYS=['cocoa','sugar','chocdrizzle','biscoffdrizzle'];
+var WA='353899492810';
+
+var size='medium', layers=[], topping=null, tab='layer';
+var $=function(id){return document.getElementById(id);};
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function eur(n){return '€'+n.toFixed(2);}
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+
+/* ---------- swatches ---------- */
+function swatchCSS(k){var i=ING[k];
+  if(i.kind==='crumb') return 'background:radial-gradient(circle at 30% 30%,'+i.c2+' 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,'+i.c2+' 0 3px,transparent 4px),radial-gradient(circle at 45% 75%,'+i.c2+' 0 2px,transparent 3px),radial-gradient(circle at 60% 25%,'+i.c2+' 0 2px,transparent 3px),'+i.c1;
+  if(i.kind==='cream') return 'background:radial-gradient(circle at 35% 30%,#fff,'+i.c1+' 45%,'+i.c2+')';
+  if(i.kind==='sponge') return 'background:radial-gradient(circle at 30% 40%,'+i.c2+' 0 2px,transparent 3px),radial-gradient(circle at 65% 55%,'+i.c2+' 0 2px,transparent 3px),radial-gradient(circle at 50% 25%,'+i.c2+' 0 1.5px,transparent 2.5px),linear-gradient(160deg,#d9a06a,'+i.c1+' 55%,'+i.c2+')';
+  if(i.kind==='fruit') return 'background:radial-gradient(circle at 40% 45%,'+i.c2+' 0 9px,transparent 10px),radial-gradient(circle at 68% 62%,'+i.c2+' 0 7px,transparent 8px),'+i.c1;
+  if(i.kind==='dust') return 'background:radial-gradient(circle at 35% 30%,'+i.c2+','+i.c1+')';
+  if(i.kind==='drizzle') return 'background:repeating-linear-gradient(35deg,'+i.c1+' 0 4px,#fbf3e2 4px 9px)';
+  return 'background:radial-gradient(circle at 35% 30%,'+i.c2+','+i.c1+')';
+}
+
+/* ---------- box drawing ---------- */
+var G={}; /* geometry */
+function geom(){var s=SIZES[size];var x=(360-s.w)/2, y=258-s.h;return {x:x,y:y,w:s.w,h:s.h,d:16,band:s.h/(s.max+.6),max:s.max};}
+function drawBox(){
+  var svg=$('svg'); svg.innerHTML=''; G=geom(); var g=G;
+  var defs=el('defs',{},svg);
+  /* textures */
+  function pat(id,fn){var p=el('pattern',{id:id,width:40,height:20,patternUnits:'userSpaceOnUse'},defs);fn(p);}
+  var r=rnd(7);
+  pat('t_oreo',function(p){el('rect',{width:40,height:20,fill:'#2a1c18'},p);for(var i=0;i<14;i++)el('circle',{cx:r()*40,cy:r()*20,r:.8+r()*1.8,fill:i%4?'#4a3630':'#efe8dc'},p);});
+  pat('t_biscoff',function(p){el('rect',{width:40,height:20,fill:'#c77c3c'},p);for(var i=0;i<14;i++)el('circle',{cx:r()*40,cy:r()*20,r:.8+r()*1.8,fill:i%3?'#9a5626':'#e4a362'},p);});
+  pat('t_pistachio',function(p){el('rect',{width:40,height:20,fill:'#a9c46a'},p);for(var i=0;i<14;i++)el('circle',{cx:r()*40,cy:r()*20,r:.8+r()*1.8,fill:i%3?'#6f8f36':'#d6e6a4'},p);});
+  pat('t_choc',function(p){el('rect',{width:40,height:20,fill:'#4a2a16'},p);for(var i=0;i<10;i++)el('rect',{x:r()*40,y:r()*20,width:4+r()*5,height:1.4,rx:.7,fill:i%2?'#2b170b':'#7a4a26',transform:'rotate('+(r()*60-30)+' 20 10)'},p);});
+  pat('t_sponge',function(p){el('rect',{width:40,height:20,fill:'#b9814a'},p);for(var i=0;i<12;i++)el('circle',{cx:r()*40,cy:r()*20,r:.6+r()*1.2,fill:'#7c4a22',opacity:.7},p);});
+  pat('t_straw',function(p){el('rect',{width:40,height:20,fill:'#f6e2e2'},p);el('ellipse',{cx:10,cy:10,rx:7,ry:5,fill:'#d8323f'},p);el('ellipse',{cx:10,cy:10,rx:3.5,ry:2.2,fill:'#f39aa4'},p);el('ellipse',{cx:30,cy:11,rx:6,ry:4.6,fill:'#c82a37'},p);el('ellipse',{cx:30,cy:11,rx:3,ry:2,fill:'#f39aa4'},p);});
+  var cg=el('linearGradient',{id:'t_cream',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#fffaf0'},cg);el('stop',{offset:1,'stop-color':'#efdfc2'},cg);
+  var ng=el('linearGradient',{id:'t_nut',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#6b4122'},ng);el('stop',{offset:1,'stop-color':'#4a2a14'},ng);
+  var gl=el('linearGradient',{id:'glass',x1:0,y1:0,x2:1,y2:0},defs);el('stop',{offset:0,'stop-color':'rgba(255,255,255,.18)'},gl);el('stop',{offset:.12,'stop-color':'rgba(255,255,255,.04)'},gl);el('stop',{offset:.85,'stop-color':'rgba(255,255,255,.02)'},gl);el('stop',{offset:1,'stop-color':'rgba(255,255,255,.14)'},gl);
+  var cp=el('clipPath',{id:'inner'},defs);el('rect',{x:g.x+3,y:g.y-g.d-60,width:g.w-6,height:g.h+g.d+57},cp);
+  /* shadow + back wall */
+  el('ellipse',{cx:180,cy:g.y+g.h+12,rx:g.w*.58,ry:10,fill:'rgba(0,0,0,.45)'},svg);
+  el('polygon',{points:(g.x+g.d)+','+(g.y-g.d)+' '+(g.x+g.w-g.d)+','+(g.y-g.d)+' '+(g.x+g.w)+','+g.y+' '+g.x+','+g.y,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.35)','stroke-width':1.2},svg);
+  el('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:6,fill:'rgba(255,255,255,.04)'},svg);
+  G.layersG=el('g',{'clip-path':'url(#inner)'},svg);
+  G.fx=el('g',{},svg);
+  /* front glass */
+  el('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:6,fill:'url(#glass)',stroke:'rgba(255,255,255,.55)','stroke-width':1.6,'pointer-events':'none'},svg);
+  el('path',{d:'M'+(g.x+10)+' '+(g.y+12)+'V'+(g.y+g.h-14),stroke:'rgba(255,255,255,.35)','stroke-width':3,'stroke-linecap':'round'},svg);
+  el('path',{d:'M'+(g.x+18)+' '+(g.y+14)+'V'+(g.y+g.h*0.45),stroke:'rgba(255,255,255,.18)','stroke-width':2,'stroke-linecap':'round'},svg);
+  /* label sticker */
+  var lb=el('g',{transform:'translate('+(g.x+g.w-74)+','+(g.y+g.h-22)+')'},svg);
+  el('rect',{width:64,height:15,rx:7.5,fill:'rgba(27,15,9,.75)'},lb);
+  var tx=el('text',{x:32,y:10.6,'text-anchor':'middle','font-size':8,'font-family':'Playfair Display,serif','font-weight':700,fill:'#e0a030'},lb); tx.textContent='freshhearth';
+}
+function fillFor(k){var i=ING[k];
+  return {sponge:'url(#t_sponge)',cream:'url(#t_cream)',oreo:'url(#t_oreo)',biscoff:'url(#t_biscoff)',pistachio:'url(#t_pistachio)',choc:'url(#t_choc)',nutella:'url(#t_nut)',strawberry:'url(#t_straw)'}[k]||i.c1;}
+function bandY(idx){return G.y+G.h-(idx+1)*G.band;}
+function topY(){return G.y+G.h-layers.length*G.band;}
+
+/* one layer, drawn at its slot; returns the group */
+function drawLayer(k,idx,animate){
+  var i=ING[k], y=bandY(idx), h=G.band, x=G.x, w=G.w, g=el('g',{},G.layersG);
+  var body=el('g',{},g);
+  if(i.kind==='sponge'){
+    el('rect',{x:x,y:y,width:w,height:h+.6,fill:'#6b3f1e'},body);
+    var n=Math.round(w/30); for(var j=0;j<n;j++){ el('rect',{x:x+2+j*(w-4)/n,y:y+1.5,width:(w-4)/n-2,height:h-2.5,rx:h/2.4,fill:'url(#t_sponge)',stroke:'#8e5a2c','stroke-width':.8},body);}
+  } else if(i.kind==='cream'){
+    var wave='M'+x+' '+(y+3);for(var q=0;q<=w;q+=18)wave+=' Q'+(x+q+9)+' '+(y-1.5)+' '+(x+q+18)+' '+(y+3);
+    el('path',{d:wave+' V'+(y+h+.6)+' H'+x+' Z',fill:'url(#t_cream)'},body);
+  } else {
+    el('rect',{x:x,y:y,width:w,height:h+.6,fill:fillFor(k)},body);
+    if(i.kind==='crumb'){ var rr=rnd(idx*31+5); var top='M'+x+' '+(y+2); for(var q2=0;q2<=w;q2+=6) top+=' L'+(x+q2)+' '+(y+rr()*3); el('path',{d:top+' V'+(y-1)+' H'+x+' Z',fill:'rgba(0,0,0,.0)'},body);}
+    if(i.kind==='smooth') el('rect',{x:x,y:y+1,width:w,height:2,fill:'rgba(255,255,255,.15)'},body);
+  }
+  if(!animate) return g;
+  var dur=900;
+  if(i.kind==='crumb'||i.kind==='sponge'){
+    body.style.opacity=0;
+    var rr2=rnd(Date.now()%9999+3), cols=i.kind==='sponge'?['#b9814a','#9a6436']:[i.c1,i.c2,i.c1];
+    if(i.kind==='sponge'){ /* ladyfingers drop in */
+      var n2=Math.round(w/30);
+      for(var b=0;b<n2;b++){ var bw=(w-4)/n2-2, bx=x+2+b*(w-4)/n2;
+        var f=el('rect',{x:bx,y:y+1.5,width:bw,height:h-2.5,rx:h/2.4,fill:'#d9a46a',stroke:'#8e5a2c','stroke-width':.8},G.fx);
+        f.animate([{transform:'translateY('+(-(y-G.y)-90-b*10)+'px)'},{transform:'translateY(0)'}],{duration:520+b*70,easing:'cubic-bezier(.5,0,.75,1.2)',fill:'forwards'}).onfinish=(function(ff){return function(){ff.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=function(){ff.remove()}}})(f);
+      }
+      setTimeout(function(){ body.animate([{opacity:0},{opacity:1}],{duration:350,fill:'forwards'}); },560+n2*70);
+    } else { /* crumbs rain down */
+      var N=46;
+      for(var c=0;c<N;c++){ var px=x+6+rr2()*(w-12), py=y+h*(.2+rr2()*.75), sz=1.2+rr2()*2.6;
+        var dot=el('circle',{cx:px,cy:py,r:sz,fill:cols[c%cols.length]},G.fx);
+        dot.animate([{transform:'translate('+(rr2()*16-8)+'px,'+(-(py-G.y)-70-rr2()*60)+'px)',opacity:.9},{transform:'translate(0,0)',opacity:1}],{duration:500+rr2()*450,delay:rr2()*250,easing:'cubic-bezier(.55,0,1,.45)',fill:'both'}).onfinish=(function(d){return function(){d.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).onfinish=function(){d.remove()}}})(dot);
+      }
+      setTimeout(function(){ body.animate([{opacity:0},{opacity:1}],{duration:380,fill:'forwards'}); },650);
+    }
+  } else if(i.kind==='cream'||i.kind==='smooth'||i.kind==='fruit'){
+    /* poured / piped: grows up from the layer below */
+    var clipId='cl'+Date.now()+idx, cp=el('clipPath',{id:clipId},$('svg').querySelector('defs'));
+    var cr=el('rect',{x:x-2,y:y+h,width:w+4,height:0},cp); body.setAttribute('clip-path','url(#'+clipId+')');
+    /* nozzle stream */
+    var col=i.kind==='cream'?'#fff7ea':(i.kind==='fruit'?'#d8323f':i.c1);
+    var stream=el('rect',{x:178,y:G.y-80,width:8,height:0,rx:4,fill:col},G.fx);
+    var t0=performance.now();
+    (function step(now){ var k2=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k2,2);
+      cr.setAttribute('y',y+h-(h+3)*e); cr.setAttribute('height',(h+3)*e);
+      var sh=Math.max(0,(y+h*(1-e))-(G.y-80)); stream.setAttribute('height',k2<.85?sh:sh*(1-(k2-.85)/.15)); stream.setAttribute('x',178+Math.sin(now/90)*(w*.35)*(k2<.85?1:0));
+      if(k2<1) requestAnimationFrame(step); else { stream.remove(); body.removeAttribute('clip-path'); cp.remove(); } })(t0);
+  }
+  return g;
+}
+function drawTopping(animate){
+  if(!topping) return;
+  var i=ING[topping], y=topY(), x=G.x, w=G.w, g=el('g',{},G.layersG), dep=G.d;
+  if(i.kind==='dust'){
+    var rr=rnd(99), dust=el('g',{},g);
+    el('rect',{x:x,y:y-2.5,width:w,height:4,fill:i.c1},dust);
+    for(var j=0;j<120;j++) el('circle',{cx:x+rr()*w,cy:y-2+rr()*3,r:.5+rr()*.9,fill:j%3?i.c2:i.c1},dust);
+    if(animate){ dust.style.opacity=0; var r2=rnd(Date.now()%999+1);
+      for(var c=0;c<70;c++){ var px=x+r2()*w, d=el('circle',{cx:px,cy:y-1,r:.6+r2()*1,fill:i.c1},G.fx);
+        d.animate([{transform:'translate('+(r2()*20-10)+'px,'+(-(y-G.y)-60-r2()*50)+'px)',opacity:0},{opacity:1,offset:.2},{transform:'translate(0,0)',opacity:1}],{duration:900+r2()*500,delay:r2()*400,easing:'ease-in',fill:'both'}).onfinish=(function(dd){return function(){dd.remove()}})(d);}
+      setTimeout(function(){dust.animate([{opacity:0},{opacity:1}],{duration:500,fill:'forwards'});},700);
+    }
+  } else {
+    var path='M'+(x+8)+' '+(y-1), up=true; for(var q=x+8;q<x+w-8;q+=14){ path+=' Q'+(q+7)+' '+(up?y-5:y+2)+' '+(q+14)+' '+(y-1); up=!up; }
+    var dr=el('path',{d:path,stroke:i.c1,'stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);
+    if(animate){ var L=dr.getTotalLength(); dr.style.strokeDasharray=L; dr.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1100,easing:'ease-in-out',fill:'both'}); }
+  }
+}
+function drawAll(){ drawBox(); layers.forEach(function(k,i){drawLayer(k,i,false);}); drawTopping(false); }
+
+/* ---------- UI ---------- */
+function renderSizes(){
+  var h=''; ['medium','large'].forEach(function(k){var s=SIZES[k];var bw=k==='medium'?30:38,bh=k==='medium'?22:26;
+    h+='<button class="size'+(k===size?' on':'')+'" data-s="'+k+'"><span class="bx" style="width:'+bw+'px;height:'+bh+'px"></span><span class="t"><b>'+s.name+'</b><small>'+s.sub+'</small><br><em>'+eur(s.price)+'</em></span></button>';});
+  $('sizes').innerHTML=h;
+}
+function renderGrid(){
+  var keys=tab==='layer'?LAYER_KEYS:TOP_KEYS, full=layers.length>=SIZES[size].max, h='';
+  keys.forEach(function(k){var i=ING[k];var dis=(tab==='layer'&&full)||(tab==='top'&&!layers.length);var on=tab==='top'&&topping===k;
+    h+='<button class="ing'+(dis?' dis':'')+(on?' on':'')+'" data-k="'+k+'"><span class="sw" style="'+swatchCSS(k)+'"></span>'+i.name+(i.extra?'<span class="pl">+'+eur(i.extra).replace('€','€')+'</span>':'')+'</button>';});
+  $('grid').innerHTML=h;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.t===tab);});
+}
+function price(){ var p=SIZES[size].price; layers.forEach(function(k){p+=ING[k].extra;}); if(topping) p+=ING[topping].extra; return Math.round(p*100)/100; }
+function renderList(){
+  var h='', n=layers.length;
+  if(topping) h+='<li><span class="n">★</span><span class="d" style="'+swatchCSS(topping)+'"></span>'+ING[topping].name+' <small style="color:var(--mute)">· topping</small><button class="x" data-rt="1" aria-label="Remove topping">×</button></li>';
+  for(var i=n-1;i>=0;i--){var k=layers[i];h+='<li><span class="n">'+(i+1)+'</span><span class="d" style="'+swatchCSS(k)+'"></span>'+ING[k].name+(ING[k].extra?' <small style="color:var(--gold)">+'+eur(ING[k].extra)+'</small>':'')+'<button class="x" data-ri="'+i+'" aria-label="Remove '+ING[k].name+'">×</button></li>';}
+  if(!h) h='<li class="empty">No layers yet. Layer 1 goes at the bottom.</li>';
+  $('list').innerHTML=h;
+  var s=SIZES[size], left=s.max-n;
+  $('count').textContent=n+' / '+s.max+' layers';
+  $('left').textContent=left?left+' layer'+(left>1?'s':'')+' left':'Box full, add a topping';
+  $('cap').innerHTML=n?(left?'Layer <b>'+n+'</b> added. Keep building':'Box full. Finish with a <b>topping</b>'):'Tap a layer below to start your tiramisu';
+  $('price').textContent=eur(price()); $('barS').textContent=s.name+' box · '+n+' layer'+(n===1?'':'s');
+  var o=$('order'); o.setAttribute('aria-disabled',n?'false':'true'); o.textContent=n?'Order on WhatsApp':'Add a layer to order';
+  var msg='Hi FreshHearth! I would like a build-your-own tiramisu 🍰\nBox: '+s.name+' (rectangle)\nLayers, bottom to top:\n'+layers.map(function(k,i){return (i+1)+'. '+ING[k].name;}).join('\n')+(topping?'\nTopping: '+ING[topping].name:'')+'\nPrice: '+eur(price())+'\n\nName:\nAddress:\nPayment (cash / Revolut):';
+  o.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  if(EMBED){ o.removeAttribute('target'); o.href='#'; o.textContent=n?'Add to cart':'Add a layer first'; }
+}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){e.classList.remove('on')},1700);}
+function refresh(){renderGrid();renderList();}
+
+function addLayer(k){
+  if(layers.length>=SIZES[size].max){toast('Your '+SIZES[size].name.toLowerCase()+' box is full');return;}
+  var hadTop=topping; if(hadTop){ topping=null; drawAll(); }
+  layers.push(k); drawLayer(k,layers.length-1,true);
+  if(hadTop){ topping=hadTop; setTimeout(function(){drawAll();},1300); }
+  if(layers.length===SIZES[size].max) setTimeout(function(){ tab='top'; renderGrid(); },900);
+  refresh();
+}
+function setTopping(k){ if(!layers.length) return; topping=(topping===k?null:k); drawAll(); if(topping){ /* re-draw only the topping with animation */ var t=topping; topping=null; drawAll(); topping=t; drawTopping(true);} refresh(); }
+
+$('sizes').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var ns=b.dataset.s;if(ns===size)return;
+  if(layers.length>SIZES[ns].max){ toast('Medium holds '+SIZES[ns].max+' layers. Removed the top ones'); layers=layers.slice(0,SIZES[ns].max); }
+  size=ns; renderSizes(); drawAll(); refresh();});
+$('grid').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k; if(ING[k].top) setTopping(k); else addLayer(k);});
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderGrid();});
+$('list').addEventListener('click',function(e){var b=e.target.closest('.x');if(!b)return; if(b.dataset.rt){topping=null;} else {layers.splice(+b.dataset.ri,1); if(!layers.length) topping=null;} drawAll(); refresh();});
+$('undo').onclick=function(){ if(topping){topping=null;} else layers.pop(); drawAll(); refresh(); };
+$('clear').onclick=function(){ layers=[]; topping=null; tab='layer'; drawAll(); refresh(); };
+$('classic').onclick=function(){ layers=[]; topping=null; drawAll(); var seq=['sponge','cream','sponge','cream']; var i=0;
+  (function next(){ if(i<seq.length){ addLayer(seq[i++]); setTimeout(next,1000);} else { tab='top'; setTopping('cocoa'); } })(); };
+
+/* ---------- inside freshhearth.ie: add to the real cart instead of WhatsApp ---------- */
+var EMBED = window.parent && window.parent!==window;
+function snapshot(){
+  var sv=$('svg').cloneNode(true); var pad=6;
+  sv.setAttribute('viewBox',(G.x-pad)+' '+(G.y-G.d-pad)+' '+(G.w+pad*2)+' '+(G.h+G.d+pad*2));
+  sv.setAttribute('xmlns',NS); sv.setAttribute('width',G.w+pad*2); sv.setAttribute('height',G.h+G.d+pad*2);
+  sv.insertBefore(el('rect',{x:G.x-pad,y:G.y-G.d-pad,width:G.w+pad*2,height:G.h+G.d+pad*2,fill:'#2a170c'}),sv.firstChild);
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv));
+}
+if(EMBED){
+  $('ver').style.display='none'; $('tbClose').style.display='block';
+  $('tbClose').onclick=function(){ parent.postMessage({type:'fh-tira-close'},'*'); };
+  document.querySelector('.note').insertAdjacentHTML('beforeend',' Your layers are sent to the kitchen with your order.');
+  $('order').addEventListener('click',function(e){ e.preventDefault(); if(!layers.length) return;
+    parent.postMessage({type:'fh-tira-add',size:SIZES[size].name,layers:layers.map(function(k){return ING[k].name;}),topping:topping?ING[topping].name:'',price:price(),img:snapshot()},'*');
+    setTimeout(function(){ layers=[]; topping=null; tab='layer'; drawAll(); refresh(); },400);
+  });
+}
+renderSizes(); drawAll(); refresh();
+</script>
+</body>
+</html>
