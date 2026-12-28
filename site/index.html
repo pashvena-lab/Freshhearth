@@ -1830,6 +1830,124 @@ body.dark .cz-hero{background:linear-gradient(160deg,#3a2415,#221810)!important}
 body.dark .cz-head h2,body.dark .cz-head p,body.dark .cz-cat{color:#F5E6CA}
 body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 
+
+
+/* ===== v30: Christmas theme (only on from 1 Dec to 6 Jan, set by script) ===== */
+#xmSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;display:none}
+body.xmas #xmSnow{display:block}
+.xm-lights{display:none}
+body.xmas .xm-lights{display:block;position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;overflow:hidden}
+body.xmas .xm-lights:before{content:'';position:absolute;left:-2%;right:-2%;top:-14px;height:20px;border-bottom:1.5px solid rgba(40,25,15,.7);border-radius:0 0 50% 50%/0 0 100% 100%}
+.xm-lights i{position:absolute;top:2px;width:7px;height:10px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:xmBlink 1.6s ease-in-out infinite}
+.xm-lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 8px 2px rgba(255,77,77,.7)}
+.xm-lights i:nth-child(4n+2){background:#ffd34d;box-shadow:0 0 8px 2px rgba(255,211,77,.7);animation-delay:.4s}
+.xm-lights i:nth-child(4n+3){background:#4dd17a;box-shadow:0 0 8px 2px rgba(77,209,122,.7);animation-delay:.8s}
+.xm-lights i:nth-child(4n){background:#5ab0ff;box-shadow:0 0 8px 2px rgba(90,176,255,.7);animation-delay:1.2s}
+@keyframes xmBlink{50%{opacity:.35;box-shadow:none}}
+.xm-hat{display:none}
+body.xmas .nav-logo{position:relative}
+body.xmas .xm-hat{display:block;position:absolute;left:-9px;top:-11px;width:26px;height:22px;transform:rotate(-22deg);pointer-events:none}
+.xm-banner{display:none}
+body.xmas .xm-banner{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1rem auto 0;max-width:640px;padding:.7rem 1rem;border-radius:16px;background:linear-gradient(135deg,#a3191c,#c8302c);color:#fff;text-align:center;font-size:.9rem;box-shadow:0 8px 22px rgba(163,25,28,.3);position:relative;overflow:hidden}
+body.xmas .xm-banner:before,body.xmas .xm-banner:after{content:'❄';position:absolute;opacity:.18;font-size:3rem;top:-14px}
+body.xmas .xm-banner:before{left:8px}body.xmas .xm-banner:after{right:8px;top:auto;bottom:-18px}
+.xm-banner b{font-family:'Playfair Display',serif;font-size:1.05rem}
+.xm-banner span{opacity:.92}
+body.xmas .fhbox-tray:before{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:16px;transform:translateX(-50%);background:linear-gradient(90deg,#a3191c,#d63a34 50%,#a3191c);border-radius:3px;z-index:0;pointer-events:none;opacity:.92}
+body.xmas .fhslot{z-index:1}
+body.xmas .fhslot .fhrm{z-index:4}
+body.xmas .fhbox-tray:after{content:'🎀';position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:2.2rem;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+body.xmas .fhbox-lid{background:linear-gradient(#9c1b1d,#c8302c)}
+body.xmas .fhslot .mk{color:rgba(163,25,28,.35)}
+body.xmas .fhbox-head h3:after{content:' 🎄'}
+body.xmas .menu-title h2:after{content:' 🎄';font-size:.7em}
+body.xmas .fhpop h4:after{content:' 🎁'}
+@media (prefers-reduced-motion:reduce){.xm-lights i{animation:none}}
+/* v31: Santa's sleigh, Christmas tree, crystal snowflakes */
+.xm-sleigh,.xm-tree{display:none}
+body.xmas .xm-sleigh{display:block;position:fixed;left:0;top:0;width:min(86vw,460px);z-index:96;pointer-events:none;opacity:0;will-change:transform}
+body.xmas .xm-tree{display:block;position:fixed;z-index:101;pointer-events:none;right:62px;top:9px;width:31px}
+@media(min-width:768px){body.xmas .xm-tree{z-index:94;right:auto;top:auto;left:16px;bottom:16px;width:104px;opacity:.95}}
+.xm-tree .glow{animation:xmGlow 2.4s ease-in-out infinite alternate}
+@keyframes xmGlow{from{opacity:.45}to{opacity:1}}
+.xm-tree .b{animation:xmBlink 1.8s ease-in-out infinite}
+.xm-tree .b:nth-of-type(2n){animation-delay:.6s}.xm-tree .b:nth-of-type(3n){animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){body.xmas .xm-sleigh{display:none}.xm-tree .glow,.xm-tree .b{animation:none}}
+
+/* ===== FreshHearth box (v28: 4 = 20%, 6 = 25%, 8 = 30% off) ===== */
+.fhtiers{display:flex;justify-content:center;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.fhtiers span{background:#C4552E;color:#fff;border-radius:12px;padding:.35rem .7rem;font-size:.72rem;line-height:1.15;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)}
+.fhtiers span:nth-child(2){background:#a8401f;transform:rotate(1deg)}
+.fhtiers span:nth-child(3){background:#5b1d10;transform:rotate(-1deg)}
+.fhtiers b{font-size:1.05rem}
+.fhtiers i{font-style:normal;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.62rem}
+.fhdots i.ms{border-style:solid;border-color:#C4552E}
+.fhdots i small{position:absolute;top:100%;margin-top:3px;font-size:.55rem;font-weight:800;color:#C4552E;white-space:nowrap}
+.fhdots i{position:relative}
+.fhdots{padding-bottom:.9rem;gap:.35rem}
+.fhdeal.won .fhdots i small{color:#E0A030}
+/* box popup */
+.fhpop{position:fixed;inset:0;z-index:8500;display:flex;align-items:flex-end;justify-content:center;background:rgba(27,15,9,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.fhpop.open{opacity:1;pointer-events:auto}
+.fhpop-card{width:100%;max-width:460px;max-height:86vh;overflow:auto;background:#f8efe3;border-radius:22px 22px 0 0;padding:1rem 1rem calc(1.1rem + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);text-align:center;color:#5b1d10}
+.fhpop.open .fhpop-card{transform:none}
+@media(min-width:700px){.fhpop{align-items:center}.fhpop-card{border-radius:22px;transform:translateY(40px) scale(.96)}}
+.fhpop-grab{width:42px;height:5px;border-radius:5px;background:rgba(91,29,16,.2);margin:0 auto .7rem}
+.fhpop h4{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;line-height:1.15}
+.fhpop h4 i{color:#C4552E}
+.fhpop .sub{font-size:.85rem;color:#8a3a22;margin-top:.25rem}
+.fhpop .fhbox{margin-top:2.4rem;max-width:380px}
+.fhpop .fhdeal{max-width:380px}
+.fhpop-btns{display:flex;gap:.6rem;max-width:380px;margin:1rem auto 0}
+.fhpop-btns button{flex:1;border:0;border-radius:50px;padding:.85rem .8rem;font-weight:700;font-size:.85rem;cursor:pointer}
+.fhpop-btns .k{background:#fff;color:#5b1d10;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.fhpop-btns .c{background:#5b1d10;color:#fff}
+.fhpop-tot{margin-top:.7rem;font-weight:800;font-size:1.05rem}
+.fhpop-tot s{opacity:.5;font-weight:400;font-size:.85rem;margin-right:.3rem}
+.cart-item-each{font-weight:700;color:var(--gold);font-size:.92rem;margin:.1rem 0 .15rem}
+.cart-item-each span{font-weight:400;color:var(--brown-lt);font-size:.8rem}
+.fhpop-tot small{display:block;font-weight:400;font-size:.78rem;opacity:.75;margin-top:.1rem}
+.fhbox-wrap{padding-bottom:4.5rem}
+.fhbox-wrap{max-width:560px;margin:2.2rem auto .5rem;padding:0 1rem;text-align:center}
+.fhbox-head h3{font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;line-height:1.1;color:var(--brown)}
+.fhbox-head h3 i{color:#C4552E}
+.fhbox-head p{font-size:.85rem;color:var(--brown-lt);margin-top:.3rem}
+.fhbox-offer{display:inline-block;margin-top:.6rem;background:#C4552E;color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border-radius:30px;padding:.4rem .85rem;transform:rotate(-2deg)}
+.fhbox{position:relative;margin:2.6rem auto 0;width:100%;max-width:440px;perspective:900px}
+.fhbox-lid{position:absolute;left:4%;right:4%;top:-34px;height:48px;border-radius:10px 10px 4px 4px;background:linear-gradient(#b5834f,#c99a66);transform-origin:50% 100%;transform:rotateX(62deg);box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+.fhbox-tray{position:relative;border-radius:14px;background:linear-gradient(#c99a66,#b5834f);padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;box-shadow:0 24px 30px -12px rgba(70,25,10,.45),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.fhbox-tray.bump{transform:scale(1.035) translateY(-3px)}
+.fhslot{position:relative;aspect-ratio:1/.92;border-radius:8px;background:linear-gradient(160deg,#f0dcbc,#e6c9a2);box-shadow:inset 0 3px 8px rgba(120,70,30,.35);display:grid;place-items:center}
+.fhslot:before{content:'';position:absolute;inset:8%;border-radius:4px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);opacity:.6}
+.fhslot .mk{position:absolute;font-family:'Playfair Display',serif;font-weight:900;font-size:.6rem;color:rgba(91,29,16,.28);transform:rotate(-12deg)}
+.fhmini{position:relative;width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 8px 10px -3px rgba(0,0,0,.35);display:grid;place-items:center;font-size:2rem}
+.fhmini img{width:100%;height:100%;object-fit:cover;display:block}
+.fhmini.land{animation:fhLand .45s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:var(--d,0s)}
+@keyframes fhLand{0%{transform:scale(0)}100%{transform:scale(1)}}
+.fhrm{position:absolute;left:0;top:0;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#5b1d10;border:0;font-size:.85rem;line-height:22px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+.fhbox-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#fffaf3;color:#5b1d10;border-radius:30px;padding:.45rem .9rem;font-size:.78rem;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.14);pointer-events:none;transition:opacity .3s}
+.fhdeal{margin:1rem auto 0;max-width:440px;background:#fffaf3;color:#5b1d10;border-radius:16px;padding:.75rem .9rem;box-shadow:0 6px 16px rgba(91,29,16,.12);transition:background .4s,color .4s}
+.fhdeal .t{font-size:.9rem;line-height:1.3}
+.fhdeal .t b{color:#C4552E}
+.fhdots{display:flex;justify-content:center;gap:.45rem;margin-top:.55rem}
+.fhdots i{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(91,29,16,.3);display:grid;place-items:center;font-style:normal;font-size:.7rem;transition:all .35s cubic-bezier(.2,.9,.3,1.5)}
+.fhdots i.on{border:2px solid #E0A030;background:#E0A030;color:#3a1405;transform:scale(1.08)}
+.fhdeal.won{background:linear-gradient(135deg,#5b1d10,#8a3a22);color:#fff}
+.fhdeal.won .t b{color:#E0A030}
+.fhdeal.won .fhdots i.on{background:#fff;border-color:#fff;color:#5b1d10}
+.fhbox-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;max-width:440px;margin:1rem auto 0}
+.fhbox-foot .tot{font-weight:800;color:var(--brown);font-size:1.15rem;text-align:left}
+.fhbox-foot .tot s{opacity:.5;font-weight:400;font-size:.85rem;margin-right:.3rem}
+.fhbox-foot .tot small{display:block;font-weight:400;font-size:.75rem;color:var(--brown-lt)}
+.fhbox-go{background:#5b1d10;color:#fff;border:0;border-radius:50px;padding:.8rem 1.15rem;font-weight:700;font-size:.85rem;cursor:pointer}
+.fhbox-go[disabled]{opacity:.35;cursor:default}
+.fhfly{position:fixed;z-index:9000;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 0 0 5px #fff,0 18px 26px rgba(0,0,0,.3);display:grid;place-items:center;font-size:2.2rem}
+.fhfly img{width:100%;height:100%;object-fit:cover;display:block}
+.fhconf{position:fixed;z-index:9001;width:9px;height:14px;border-radius:2px;pointer-events:none}
+.fhcart-deal{margin:.2rem 0 .8rem}
+.fhcart-deal .fhdeal{margin:0;max-width:none}
+.fhdisc-row{display:flex;justify-content:space-between;font-size:.88rem;color:#C4552E;font-weight:700;padding:.35rem 0}
+@media (prefers-reduced-motion:reduce){.fhmini.land{animation:none}}
 </style>
 </head>
 <body>
@@ -1944,7 +2062,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 </div>
 
 <nav>
-  <div class="nav-left"><button class="nav-menu" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="nav-logo">Fresh<span>Hearth</span></div></div>
+  <div class="nav-left"><button class="nav-menu" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="nav-logo"><svg class="xm-hat" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 18C5 8 12 2 20 3C22 6 23 10 22 14Z" fill="#d42a2a"/><path d="M0 17.5C6 15 15 14.5 24 15.5L24 20C15 19 6 19.5 0 21.5Z" fill="#fff"/><circle cx="21" cy="3" r="3" fill="#fff"/></svg>Fresh<span>Hearth</span></div></div>
   <div class="nav-links"><a onclick="goTo('menuSection')">Menu</a><a onclick="goTo('reviews')">Reviews</a><a onclick="openInfo('about')">About</a><a onclick="openInfo('hours')">Opening hours</a><a onclick="openInfo('contact')">Contact</a></div>
   <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode" id="darkBtn">🌙</button>
   <button class="user-btn" id="userNavBtn" onclick="handleUserBtn()">👤 Sign In</button>
@@ -1952,7 +2070,78 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
     🛒 Cart
     <span class="cart-count" id="cartCount">0</span>
   </button>
+  <div class="xm-lights" id="xmLights" aria-hidden="true"></div>
 </nav>
+<canvas id="xmSnow" aria-hidden="true"></canvas>
+<svg class="xm-sleigh" id="xmSleigh" viewBox="-40 -30 470 190" aria-hidden="true">
+ <defs><symbol id="xmRd" viewBox="0 0 84 72" overflow="visible">
+ <g><animateTransform attributeName="transform" type="rotate" values="-14 22 38;16 22 38;-14 22 38" dur=".55s" repeatCount="indefinite"/>
+  <path d="M22 38L13 61M24 38L28 62" stroke="#5a3519" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+ <g><animateTransform attributeName="transform" type="rotate" values="16 52 38;-16 52 38;16 52 38" dur=".55s" repeatCount="indefinite"/>
+  <path d="M51 38L60 60M53 38L47 62" stroke="#5a3519" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+ <ellipse cx="37" cy="33" rx="21" ry="10.5" fill="#7b4a26"/>
+ <ellipse cx="37" cy="37" rx="15" ry="5" fill="#d9b48a"/>
+ <ellipse cx="15.5" cy="29" rx="4" ry="3" fill="#fff"/>
+ <path d="M50 30C54 24 57 18 60 13" stroke="#7b4a26" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <ellipse cx="65" cy="11" rx="9" ry="5.6" transform="rotate(12 65 11)" fill="#7b4a26"/>
+ <circle cx="66" cy="8.5" r="1.3" fill="#1b0f09"/>
+ <path d="M60 6C58 0 56-4 52-7M58 2L54 1M62 6C64 0 67-3 71-6M65 1L69 2" stroke="#c9a27a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M27 24C30 34 30 40 27 43" stroke="#c8302c" stroke-width="3.2" fill="none"/>
+ <circle cx="28.5" cy="34" r="1.8" fill="#f2c44d"/>
+</symbol>
+  <radialGradient id="xmNose"><stop offset="0" stop-color="#ff3b30"/><stop offset=".35" stop-color="rgba(255,59,48,.55)"/><stop offset="1" stop-color="rgba(255,59,48,0)"/></radialGradient>
+  <radialGradient id="xmWarm"><stop offset="0" stop-color="rgba(255,214,140,.45)"/><stop offset="1" stop-color="rgba(255,214,140,0)"/></radialGradient>
+ </defs>
+ <ellipse cx="70" cy="110" rx="120" ry="70" fill="url(#xmWarm)"/>
+ <g fill="#e8b04a">
+  <circle cx="-6" cy="128" r="3.2"><animate attributeName="opacity" values="1;.2;1" dur=".9s" repeatCount="indefinite"/></circle>
+  <circle cx="-18" cy="136" r="2.4"><animate attributeName="opacity" values=".3;1;.3" dur=".8s" repeatCount="indefinite"/></circle>
+  <circle cx="-28" cy="142" r="2"><animate attributeName="opacity" values="1;.1;1" dur="1.1s" repeatCount="indefinite"/></circle>
+  <circle cx="2" cy="140" r="1.8"/><circle cx="-12" cy="148" r="1.4"/><circle cx="-34" cy="152" r="1.2"/><circle cx="8" cy="132" r="2.2"/>
+ </g>
+ <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="1.1s" repeatCount="indefinite"/>
+  <path d="M112 96C170 80 230 62 300 40C330 30 352 22 372 14" stroke="#7a2a1a" stroke-width="1.6" fill="none"/>
+  <use href="#xmRd" x="138" y="58" width="84" height="72"/>
+  <use href="#xmRd" x="218" y="34" width="84" height="72"/>
+  <use href="#xmRd" x="298" y="8" width="84" height="72"/>
+  <circle cx="373" cy="21" r="13" fill="url(#xmNose)"><animate attributeName="r" values="10;15;10" dur="1.2s" repeatCount="indefinite"/></circle>
+  <circle cx="371.5" cy="20.5" r="2.6" fill="#ff2d20"/>
+  <!-- sleigh -->
+  <circle cx="34" cy="92" r="17" fill="#8a5a2b"/><path d="M28 77C33 72 40 74 41 78" stroke="#5a3519" stroke-width="2" fill="none"/>
+  <path d="M20 96C22 112 34 122 52 122L96 112C104 110 110 100 112 92L104 90C96 98 84 100 70 102L24 92Z" fill="#c8302c"/>
+  <path d="M24 92L70 102C84 100 96 98 104 90" stroke="#8e1b19" stroke-width="2" fill="none"/>
+  <path d="M30 120C40 132 62 134 86 128L118 116C124 114 126 108 122 104" stroke="#e8b04a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <path d="M48 122L50 130M92 112L96 122" stroke="#e8b04a" stroke-width="3" stroke-linecap="round"/>
+  <!-- santa -->
+  <path d="M52 98C52 84 58 78 68 78C76 78 80 86 80 96Z" fill="#d42a2a"/>
+  <path d="M74 86L100 80" stroke="#d42a2a" stroke-width="6" stroke-linecap="round"/><circle cx="101" cy="80" r="3.4" fill="#1b0f09"/>
+  <circle cx="66" cy="70" r="8" fill="#f5c9a6"/>
+  <path d="M58 72C58 82 63 86 67 86C72 86 75 81 74 73C70 76 62 76 58 72Z" fill="#fff"/>
+  <path d="M57 67C58 58 66 54 74 58L80 52L78 62C72 60 64 61 57 67Z" fill="#d42a2a"/>
+  <path d="M56 67C63 63 70 62 77 64" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="80" cy="52" r="2.8" fill="#fff"/>
+ </g>
+</svg>
+<svg class="xm-tree" viewBox="0 0 100 140" aria-hidden="true">
+ <defs><radialGradient id="xmStarG"><stop offset="0" stop-color="rgba(255,220,120,.9)"/><stop offset="1" stop-color="rgba(255,220,120,0)"/></radialGradient>
+  <linearGradient id="xmTg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7a43"/><stop offset=".55" stop-color="#4c9a5c"/><stop offset="1" stop-color="#2a6a3a"/></linearGradient></defs>
+ <circle class="glow" cx="50" cy="14" r="22" fill="url(#xmStarG)"/>
+ <rect x="45" y="112" width="10" height="12" fill="#7a4a26"/>
+ <path d="M50 18L80 58L20 58Z" fill="url(#xmTg)"/>
+ <path d="M50 38L88 84L12 84Z" fill="url(#xmTg)"/>
+ <path d="M50 60L95 114L5 114Z" fill="url(#xmTg)"/>
+ <path d="M24 56C33 60 42 54 50 58C58 54 67 60 76 56" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M16 82C28 87 38 80 50 84C62 80 72 87 84 82" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M9 112C24 117 36 109 50 113C64 109 76 117 91 112" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M32 46C42 50 56 50 66 44M22 72C38 78 62 78 78 70M16 100C36 106 64 106 86 98" stroke="#f2c44d" stroke-width="1.3" fill="none"/>
+ <circle class="b" cx="40" cy="49" r="2.8" fill="#e53935"/><circle class="b" cx="58" cy="48" r="2.8" fill="#5a9cff"/>
+ <circle class="b" cx="30" cy="75" r="3" fill="#f2c44d"/><circle class="b" cx="50" cy="77" r="3" fill="#e53935"/><circle class="b" cx="70" cy="73" r="3" fill="#bdbdbd"/>
+ <circle class="b" cx="24" cy="102" r="3.2" fill="#5a9cff"/><circle class="b" cx="44" cy="104" r="3.2" fill="#f2c44d"/><circle class="b" cx="62" cy="104" r="3.2" fill="#e53935"/><circle class="b" cx="80" cy="99" r="3.2" fill="#bdbdbd"/>
+ <path d="M50 4L53.5 11.5L61.5 12L55.3 17L57.5 25L50 20.5L42.5 25L44.7 17L38.5 12L46.5 11.5Z" fill="#f2c44d"/>
+ <rect x="8" y="118" width="18" height="16" rx="1.5" fill="#d9534f"/><path d="M17 118V134M8 125H26" stroke="#f2c44d" stroke-width="2.4"/>
+ <rect x="30" y="114" width="16" height="20" rx="1.5" fill="#6d8ff0"/><path d="M38 114V134M30 123H46" stroke="#fff" stroke-width="2.4"/>
+ <rect x="62" y="120" width="14" height="14" rx="1.5" fill="#efc66a"/><path d="M69 120V134" stroke="#d9534f" stroke-width="2.2"/>
+ <rect x="80" y="116" width="16" height="18" rx="1.5" fill="#6cc0a0"/><path d="M88 116V134M80 124H96" stroke="#f2c44d" stroke-width="2.2"/>
+</svg>
 <div class="locbar"><button onclick="openLocation()"><span class="pin">📍</span><span style="min-width:0"><small>Deliver to</small><b id="locText">Set your delivery location</b></span><span class="chev">Change ›</span></button></div>
 
 <!-- CINEMATIC HERO -->
@@ -1989,6 +2178,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
 
 <section id="menuSection">
   <div class="menu-title"><h2>THE <span>MENU</span></h2><p>Pick your flavour. Baked fresh, delivered warm.</p></div>
+  <div class="xm-banner"><b>🎅 Merry Christmas from FreshHearth</b><span>Fill your box: 4 items 20% off · 6 items 25% · 8 items 30%</span></div>
 
   <!-- Category Filter -->
   <div class="cat-pills" id="catPills">
@@ -1998,6 +2188,14 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
   </div>
 
   <div class="product-grid" id="productGrid"></div>
+
+  <!-- v27: FreshHearth box -->
+  <div class="fhbox-wrap" id="fhBoxWrap">
+    <div class="fhbox-head"><h3>Your Fresh<i>Hearth</i> box</h3><p>Every dish you add lands here. Tap − to take one out.</p><div class="fhtiers"><span><b>4</b> items<i>20% off</i></span><span><b>6</b> items<i>25% off</i></span><span><b>8</b> items<i>30% off</i></span></div></div>
+    <div class="fhbox"><div class="fhbox-lid"></div><div class="fhbox-tray" id="fhTray"></div><div class="fhbox-hint" id="fhHint">Tap + Add on any dish to fill your box</div></div>
+    <div class="fhdeal" id="fhDeal"><div class="t" id="fhDealT"></div><div class="fhdots" id="fhDots"></div></div>
+    <div class="fhbox-foot"><div class="tot" id="fhTot"></div><button class="fhbox-go" id="fhGo" onclick="openCart()">View box &amp; checkout →</button></div>
+  </div>
 </section>
 <div class="strip strip-low"><div class="strip-in">
   <div class="strip-it"><i>🥟</i><div><b>Made fresh</b>every single day</div></div>
@@ -2068,7 +2266,7 @@ body.dark .cz-x{background:rgba(255,255,255,.15);color:#fff}
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v26</span></span>
+      <span>© <span id="ftYear"></span> FreshHearth · Made fresh in Ireland 🇮🇪 · <span id="ftVer" style="opacity:.55">v31</span></span>
       <span>Website designed by <strong style="color:var(--gold-lt)">Uffan Manzoor</strong> · <a href="https://wa.me/918825094593?text=Hi%20Uffan%2C%20I%20saw%20the%20FreshHearth%20website%20and%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Want a website? WhatsApp me</a></span>
     </div>
   </div>
@@ -3027,6 +3225,7 @@ function addToCart(){
     unit: unit,
     price: Math.round(unit*customise.qty*100)/100
   });
+  try{ fhFlyFrom(p, customise.qty); }catch(e){}
   updateCartCount();
   refreshCard(p.id);
   bounceCart();
@@ -3107,6 +3306,7 @@ function renderCart(){
         <div class="cart-item-img">${smallSVG(PRODUCTS.find(p=>p.id===item.productId))}</div>
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-each">€${lineUnit(item).toFixed(2)} each${item.qty>1?` <span>× ${item.qty} = €${item.price.toFixed(2)}</span>`:''}</div>
           <div class="cart-item-meta">
             Portion: ${item.size}
             ${item.note?`<br>📝 ${item.note}`:''}
@@ -3118,9 +3318,11 @@ function renderCart(){
         </div>
       </div>
     `).join('')}
+    <div class="fhcart-deal">${fhDealHTML()}</div>
+    ${fhBoxDiscount(cartTotal())>0?`<div class="fhdisc-row"><span>🎁 ${fhDealLabel()}</span><span>-€${fhBoxDiscount(cartTotal()).toFixed(2)}</span></div>`:''}
     <div class="cart-total-bar">
       <span>Order Total</span>
-      <span class="total">€${cartTotal().toFixed(2)}</span>
+      <span class="total">${fhBoxDiscount(cartTotal())>0?`<s style="opacity:.5;font-size:.8em;margin-right:.3rem">€${cartTotal().toFixed(2)}</s>`:''}€${(cartTotal()-fhBoxDiscount(cartTotal())).toFixed(2)}</span>
     </div>
     <button class="btn-primary gold" onclick="goCheckout()">${currentUser?'Proceed to Checkout →':'🔐 Sign in to checkout →'}</button>
     <br><br>
@@ -3165,7 +3367,7 @@ function renderOrderSummaryPreview(){
   const el = document.getElementById('orderSummaryPreview');
   el.innerHTML = cart.map(i=>`
     <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.85rem;padding:.45rem 0;border-bottom:1px solid var(--warm)">
-      <span style="min-width:0;flex:1">${i.emoji} ${i.name}<br><span style="font-size:.75rem;color:var(--brown-lt)">${i.size}</span></span>
+      <span style="min-width:0;flex:1">${i.emoji} ${i.name}<br><span style="font-size:.75rem;color:var(--brown-lt)">${i.size} · €${lineUnit(i).toFixed(2)} each</span></span>
       ${qtyStepper('setLineQty('+i.id+','+(i.qty-1)+')', i.qty, 'setLineQty('+i.id+','+(i.qty+1)+')', 'sum')}
       <span style="font-weight:700;min-width:3.6em;text-align:right">€${i.price.toFixed(2)}</span>
     </div>
@@ -3301,7 +3503,7 @@ async function placeOrder(){
     n: orderNumber, name: name, phone: phone, email: custEmail, address: address,
     revolut: selectedPayment==='revolut', pay: payMethod, saved: savedOnline,
     items: cart.map(function(i){return {name:i.name,emoji:i.emoji,qty:i.qty,size:i.size,note:i.note,price:i.price};}),
-    subtotal: t.subtotal, discount: t.discount, code: appliedPromo ? appliedPromo.code : '', delivery: t.delivery, total: t.total,
+    subtotal: t.subtotal, discount: t.discount, code: t.boxDeal ? fhDealLabel().toUpperCase() : (appliedPromo ? appliedPromo.code : ''), delivery: t.delivery, total: t.total,
     placedAt: new Date().toISOString(), waUrl: waUrl, sched: orderSched
   });
 }
@@ -3323,7 +3525,7 @@ function buildWhatsAppMessage(name, phone, address, payMethod, total, discount, 
       `   Price: €${item.price.toFixed(2)}`,
     ].filter(Boolean).join('\n')),
     `─────────────────────`,
-    discount>0 ? `🏷️ *Discount:* -€${discount.toFixed(2)}` : '',
+    discount>0 ? (calcTotals().boxDeal ? `🎁 *${fhDealLabel()}:* -€${discount.toFixed(2)}` : `🏷️ *Discount:* -€${discount.toFixed(2)}`) : '',
     `🚚 *Delivery:* ${delivery===0?'FREE':'€'+delivery.toFixed(2)}`,
     `💶 *Total: €${total.toFixed(2)}*`,
     `🔖 *Order #:* ${orderNumber}`,
@@ -3475,10 +3677,13 @@ function calcTotals(){
       ? subtotal * appliedPromo.value / 100
       : Math.min(appliedPromo.value, subtotal);
   }
+  const boxDisc = fhBoxDiscount(subtotal);
+  const boxDeal = boxDisc>0 && boxDisc>=discount;
+  if(boxDeal) discount = boxDisc;
   const afterDiscount = subtotal - discount;
   const delivery = afterDiscount >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_CHARGE;
   const total = afterDiscount + delivery;
-  return {subtotal, discount, delivery, total};
+  return {subtotal, discount, delivery, total, boxDeal};
 }
 
 function updateCheckoutTotals(){
@@ -3508,6 +3713,7 @@ function updateCheckoutTotals(){
   const discountRow = document.getElementById('discountRow');
   if(discount > 0){
     discountRow.style.display='flex';
+    try{ discountRow.firstElementChild.textContent = calcTotals().boxDeal ? '🎁 '+fhDealLabel() : '🏷️ Discount'; }catch(e){}
     document.getElementById('discountDisplay').textContent = `-€${discount.toFixed(2)}`;
   } else {
     discountRow.style.display='none';
@@ -5298,6 +5504,191 @@ function fhOpenLinkedDish(){
   },true);
   /* a long press must not count as a swipe on the home screen */
   document.addEventListener('touchend',function(e){ if(open || killClick){ e.stopPropagation(); } },true);
+})();
+</script>
+
+<script>
+/* ===== FreshHearth box (v28): every item gets its own compartment; 4 = 20%, 6 = 25%, 8 = 30% off;
+   adding a dish pops the box up, and a few minutes later we remind the customer to check their box ===== */
+var FH_TIERS=[{n:4,off:.20},{n:6,off:.25},{n:8,off:.30}], FH_MIN_SLOTS=6, FH_REMIND_MS=3*60*1000, FH_REMIND_MAX=3;
+var fhTierNow=null, fhPopTimer=null, fhRemindTimer=null, fhReminders=0;
+function fhItems(){ return cart.reduce(function(s,i){return s+(i.qty||1);},0); }
+function fhTier(n){ var t=null; FH_TIERS.forEach(function(x){ if(n>=x.n) t=x; }); return t; }
+function fhNextTier(n){ for(var k=0;k<FH_TIERS.length;k++) if(n<FH_TIERS[k].n) return FH_TIERS[k]; return null; }
+function fhBoxDiscount(sub){ var t=fhTier(fhItems()); return t ? Math.round(sub*t.off*100)/100 : 0; }
+function fhDealLabel(){ var t=fhTier(fhItems()); return t ? 'Box of '+t.n+(fhItems()>t.n?'+':'')+' · '+Math.round(t.off*100)+'% off' : ''; }
+function fhPic(p){
+  if(p && p.photo) return '<img src="'+p.photo+'" alt="" draggable="false">';
+  return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+((p&&p.bg)||'#f3dcc4')+'">'+((p&&p.emoji)||'🍽️')+'</span>';
+}
+function fhDealHTML(){
+  var n=fhItems(), t=fhTier(n), nx=fhNextTier(n), off=fhBoxDiscount(cartTotal()), last=FH_TIERS[FH_TIERS.length-1].n, dots='';
+  var shown=Math.max(last,n);
+  for(var k=0;k<Math.min(shown,last);k++){ var tier=FH_TIERS.filter(function(x){return x.n===k+1;})[0];
+    dots+='<i class="'+(k<n?'on':'')+(tier?' ms':'')+'">'+(k<n?'✓':'')+(tier?'<small>'+Math.round(tier.off*100)+'%</small>':'')+'</i>'; }
+  var txt;
+  if(!n) txt='Add <b>4 items</b> for <b>20% off</b>, 6 for 25%, 8 for <b>30% off</b> (repeats count)';
+  else if(!t) txt='Add <b>'+(nx.n-n)+' more</b> item'+(nx.n-n>1?'s':'')+' to get <b>'+Math.round(nx.off*100)+'% off</b> your whole order';
+  else if(nx) txt='🎉 <b>'+Math.round(t.off*100)+'% off unlocked!</b> You save €'+off.toFixed(2)+'<br>Add <b>'+(nx.n-n)+' more</b> for <b>'+Math.round(nx.off*100)+'% off</b>';
+  else txt='🎉 <b>30% off, our best deal!</b> You save €'+off.toFixed(2);
+  return '<div class="fhdeal'+(t?' won':'')+'"><div class="t">'+txt+'</div><div class="fhdots">'+dots+'</div></div>';
+}
+function fhSlots(){ var a=[]; cart.forEach(function(it){ for(var q=0;q<(it.qty||1);q++) a.push({line:it.id,pid:it.productId}); }); return a; }
+function fhTrayHTML(slots){
+  var shown=Math.max(FH_MIN_SLOTS, Math.ceil(slots.length/3)*3), h='';
+  for(var i=0;i<shown;i++){ var sl=slots[i];
+    if(sl){ var p=PRODUCTS.find(function(x){return x.id===sl.pid;});
+      h+='<div class="fhslot"><div class="fhmini">'+fhPic(p)+'</div><button class="fhrm" aria-label="Remove one" onclick="fhRemove('+sl.line+')">−</button></div>';
+    } else h+='<div class="fhslot"><span class="mk">freshhearth</span></div>';
+  }
+  return h;
+}
+function fhTotHTML(n,sub,off){ return n ? (off?'<s>€'+sub.toFixed(2)+'</s>':'')+'€'+(sub-off).toFixed(2)+'<small>'+n+' item'+(n>1?'s':'')+' in your box</small>' : '<small>Your box is empty</small>'; }
+function renderBox(){
+  var slots=fhSlots(), n=slots.length, sub=cartTotal(), off=fhBoxDiscount(sub), html=fhTrayHTML(slots), deal=fhDealHTML();
+  [['fhTray','fhHint','fhDeal','fhTot','fhGo'],['fhPopTray','fhPopHint','fhPopDeal','fhPopTot',null]].forEach(function(ids){
+    var tray=document.getElementById(ids[0]); if(!tray) return;
+    tray.innerHTML=html;
+    var hint=document.getElementById(ids[1]); if(hint) hint.style.opacity=n?0:1;
+    var d=document.getElementById(ids[2]); if(d){ var tmp=document.createElement('div'); tmp.innerHTML=deal; d.className=tmp.firstChild.className; d.innerHTML=tmp.firstChild.innerHTML; }
+    var t=document.getElementById(ids[3]); if(t) t.innerHTML=fhTotHTML(n,sub,off);
+    if(ids[4]){ var g=document.getElementById(ids[4]); if(g) g.disabled=!n; }
+  });
+  var tier=fhTier(n), key=tier?tier.n:0;
+  if(fhTierNow!==null && key>fhTierNow){ fhConfetti(); try{ showToast('🎉 '+Math.round(tier.off*100)+'% off unlocked! You save €'+off.toFixed(2)); }catch(e){} }
+  fhTierNow=key;
+  if(!n){ fhClosePop(); clearTimeout(fhRemindTimer); }
+}
+function fhRemove(lineId){ fhHold(); var it=cart.find(function(i){return i.id===lineId;}); if(it) setLineQty(lineId,(it.qty||1)-1); }
+function fhBump(el){ if(!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(function(){el.classList.remove('bump')},300); }
+function fhInView(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.width>0 && r.bottom>0 && r.top<innerHeight; }
+
+/* ---- the popup ---- */
+function fhEnsurePop(){
+  if(document.getElementById('fhPop')) return;
+  var d=document.createElement('div'); d.className='fhpop'; d.id='fhPop';
+  d.innerHTML='<div class="fhpop-card" role="dialog" aria-label="Your FreshHearth box"><div class="fhpop-grab"></div>'
+    +'<h4 id="fhPopH">Added to your Fresh<i>Hearth</i> box</h4><div class="sub" id="fhPopSub">Every dish gets its own spot. Tap − to take one out.</div>'
+    +'<div class="fhbox"><div class="fhbox-lid"></div><div class="fhbox-tray" id="fhPopTray"></div><div class="fhbox-hint" id="fhPopHint">Your box is empty</div></div>'
+    +'<div class="fhdeal" id="fhPopDeal"></div><div class="fhpop-tot" id="fhPopTot"></div>'
+    +'<div class="fhpop-btns"><button class="k" onclick="fhClosePop()">Keep adding</button><button class="c" onclick="fhClosePop();openCart()">Checkout →</button></div></div>';
+  d.addEventListener('click',function(e){ if(e.target===d) fhClosePop(); });
+  d.addEventListener('pointerdown',fhHold); d.addEventListener('touchstart',fhHold,{passive:true});
+  document.body.appendChild(d); renderBox();
+}
+function fhHold(){ clearTimeout(fhPopTimer); }   /* customer is looking at it: don't auto-close */
+function fhOpenPop(mode){
+  fhEnsurePop(); renderBox();
+  var h=document.getElementById('fhPopH'), sb=document.getElementById('fhPopSub');
+  if(mode==='remind'){ h.innerHTML='Your Fresh<i>Hearth</i> box is waiting 👀'; var n=fhItems(), nx=fhNextTier(n);
+    sb.textContent = nx ? 'Check your box. Add '+(nx.n-n)+' more and save '+Math.round(nx.off*100)+'% on everything.' : 'Check your box. You have our best deal, 30% off!'; }
+  else { h.innerHTML='Added to your Fresh<i>Hearth</i> box'; sb.textContent='Every dish gets its own spot. Tap − to take one out.'; }
+  document.getElementById('fhPop').classList.add('open');
+  clearTimeout(fhPopTimer); if(mode!=='remind') fhPopTimer=setTimeout(fhClosePop,3200);
+  var c=document.querySelector('#fhPop .fhpop-card'); if(c) c.scrollTop=c.scrollHeight;
+}
+function fhClosePop(){ clearTimeout(fhPopTimer); var p=document.getElementById('fhPop'); if(p) p.classList.remove('open'); }
+function fhBusyElsewhere(){ return !!document.querySelector('.overlay.open, .modal-overlay.open, #checkoutOverlay.open, #cartOverlay.open, #customiseOverlay.open'); }
+function fhScheduleRemind(){
+  clearTimeout(fhRemindTimer);
+  if(fhReminders>=FH_REMIND_MAX) return;
+  fhRemindTimer=setTimeout(function tick(){
+    if(!fhItems()) return;
+    if(fhBusyElsewhere() || document.hidden || (document.getElementById('fhPop')||{}).className==='fhpop open'){ fhRemindTimer=setTimeout(tick,20000); return; }
+    fhReminders++; fhOpenPop('remind'); fhScheduleRemind();
+  },FH_REMIND_MS);
+}
+
+/* ---- adding: pop the box up, fly the dish into its new spot ---- */
+function fhFlyFrom(p, qty){
+  var srcEl=null; document.querySelectorAll('[data-peek="'+p.id+'"]').forEach(function(e){ if(!srcEl && fhInView(e)) srcEl=e; });
+  var sr = srcEl ? srcEl.getBoundingClientRect() : {left:innerWidth/2-60,top:innerHeight*0.35-60,width:120,height:120};
+  setTimeout(function(){
+    fhOpenPop('add'); fhScheduleRemind();
+    var tray=document.getElementById('fhPopTray'), slots=fhSlots(), idx=[];
+    for(var i=slots.length-1;i>=0&&idx.length<qty;i--) if(slots[i].pid===p.id) idx.push(i);
+    var minis=idx.map(function(i){ return tray.children[i] && tray.children[i].querySelector('.fhmini'); }).filter(Boolean);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches || !minis.length){ fhBump(tray); return; }
+    minis.forEach(function(m){ m.style.visibility='hidden'; });
+    setTimeout(function(){   /* let the sheet slide up first so we fly to the right place */
+      var tgt=tray.children[idx[0]], tr=tgt.getBoundingClientRect();
+      var size=Math.min(130,Math.max(70,Math.min(sr.width,sr.height)*.7)), sx=sr.left+sr.width/2-size/2, sy=sr.top+sr.height/2-size/2;
+      var ts=tr.width*.78, tx=tr.left+tr.width/2-ts/2, ty=tr.top+tr.height/2-ts/2;
+      var f=document.createElement('div'); f.className='fhfly'; f.innerHTML=fhPic(p);
+      f.style.cssText+='width:'+size+'px;height:'+size+'px;left:'+sx+'px;top:'+sy+'px'; document.body.appendChild(f);
+      var dx=tx-sx, dy=ty-sy, k=ts/size, lift=Math.min(-60,-Math.abs(dy)*.35), dur=Math.min(850,480+Math.abs(dy)*.4);
+      f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx*.5+'px,'+(dy*.5+lift)+'px) scale('+((1+k)/1.6)+') rotate(140deg)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+k+') rotate(300deg)'}],{duration:dur,easing:'cubic-bezier(.45,.05,.35,1)'}).onfinish=function(){
+        f.remove(); minis.forEach(function(m){ m.style.visibility=''; m.classList.add('land'); }); fhBump(tray); };
+    },420);
+  },0);
+}
+function fhConfetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var pop=document.getElementById('fhPop'), el=(pop&&pop.classList.contains('open'))?document.getElementById('fhPopTray'):document.getElementById('fhTray');
+  var vis=fhInView(el), r=vis?el.getBoundingClientRect():null, cx=vis?r.left+r.width/2:innerWidth/2, cy=vis?r.top+r.height/2:innerHeight/2, C=['#E0A030','#C4552E','#5b1d10','#3D6B4A','#ffd79a'];
+  for(var i=0;i<46;i++){ var c=document.createElement('div'); c.className='fhconf'; c.style.background=C[i%C.length]; c.style.left=cx+'px'; c.style.top=cy+'px'; document.body.appendChild(c);
+    var a=Math.random()*Math.PI*2, v=120+Math.random()*200;
+    c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+(Math.cos(a)*v)+'px,'+(Math.sin(a)*v+100)+'px) rotate('+(Math.random()*720)+'deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=(function(e){return function(){e.remove()}})(c); }
+}
+(function(){
+  var origRP=renderProducts; renderProducts=function(){ var r=origRP.apply(this,arguments); try{ renderBox(); }catch(e){} return r; };
+  var orig=updateCartCount; updateCartCount=function(){ orig.apply(this,arguments); try{ renderBox(); }catch(e){} };
+  var origCk=goCheckout; goCheckout=function(){ clearTimeout(fhRemindTimer); fhClosePop(); return origCk.apply(this,arguments); };
+  function boot(){ try{ fhTierNow=(fhTier(fhItems())||{n:0}).n; renderBox(); if(fhItems()) fhScheduleRemind(); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){ setTimeout(function(){ try{ renderBox(); }catch(e){} },1200); });
+})();
+</script>
+
+<script>
+/* ===== v30: Christmas theme. On from 1 December to 6 January, off by itself afterwards. ===== */
+(function(){
+  var d=new Date(), m=d.getMonth(), day=d.getDate();
+  var on = (m===11) || (m===0 && day<=6) || /[?&]xmas=1/.test(location.search);
+  if(/[?&]xmas=0/.test(location.search)) on=false;
+  if(!on) return;
+  document.body.classList.add('xmas');
+  var L=document.getElementById('xmLights'); if(L){ var h=''; for(var i=0;i<40;i++) h+='<i style="left:'+(i*2.6+.6)+'%"></i>'; L.innerHTML=h; }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var cv=document.getElementById('xmSnow'); if(!cv) return; var cx=cv.getContext('2d'), F=[], W=0, H=0, run=true;
+  function size(){ var r=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*r; cv.height=H*r; cx.setTransform(r,0,0,r,0,0); }
+  size(); addEventListener('resize',size);
+  var N = innerWidth<700 ? 50 : 85;
+  /* draw a few snowflake crystals once, then just stamp them */
+  function crystal(sz,col){ var c=document.createElement('canvas'), r=Math.min(devicePixelRatio||1,2); c.width=c.height=sz*r; var g=c.getContext('2d'); g.scale(r,r); g.translate(sz/2,sz/2);
+    g.strokeStyle=col; g.lineCap='round'; g.lineWidth=Math.max(1,sz/18); var L=sz*.44;
+    for(var k=0;k<6;k++){ g.save(); g.rotate(k*Math.PI/3); g.beginPath(); g.moveTo(0,0); g.lineTo(0,-L);
+      g.moveTo(0,-L*.55); g.lineTo(-L*.22,-L*.75); g.moveTo(0,-L*.55); g.lineTo(L*.22,-L*.75);
+      g.moveTo(0,-L*.3); g.lineTo(-L*.15,-L*.42); g.moveTo(0,-L*.3); g.lineTo(L*.15,-L*.42); g.stroke(); g.restore(); }
+    g.beginPath(); g.arc(0,0,L*.12,0,6.283); g.stroke(); return c; }
+  var SPR=[crystal(26,'rgba(150,180,235,.9)'),crystal(20,'rgba(170,195,240,.85)'),crystal(32,'rgba(140,170,230,.8)')];
+  for(var i=0;i<N;i++){ var cr=Math.random()<.65; F.push({x:Math.random(),y:Math.random(),r:cr?(9+Math.random()*12):(1+Math.random()*2.4),v:.0005+Math.random()*.0011,w:Math.random()*6.28,s:.4+Math.random()*.8,c:cr?SPR[i%3]:null,a:Math.random()*6.28,va:(Math.random()-.5)*.02}); }
+  function frame(){
+    if(!run) return;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<F.length;i++){ var f=F[i]; f.y+=f.v; f.w+=.012; if(f.y>1.02){ f.y=-.02; f.x=Math.random(); }
+      var x=(f.x+Math.sin(f.w)*.015*f.s)*W, y=f.y*H;
+      if(f.c){ f.a+=f.va; cx.save(); cx.globalAlpha=.45+f.s*.45; cx.translate(x,y); cx.rotate(f.a); cx.drawImage(f.c,-f.r/2,-f.r/2,f.r,f.r); cx.restore(); }
+      else { cx.beginPath(); cx.arc(x,y,f.r,0,6.283); cx.fillStyle='rgba(255,255,255,'+(.6+f.s*.35)+')'; cx.fill(); cx.lineWidth=.8; cx.strokeStyle='rgba(140,160,190,'+(.25+f.s*.25)+')'; cx.stroke(); } }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange',function(){ var was=run; run=!document.hidden; if(run&&!was) requestAnimationFrame(frame); });
+  requestAnimationFrame(frame);
+
+  /* Santa's sleigh flies across every so often */
+  var sl=document.getElementById('xmSleigh');
+  function fly(){
+    if(!sl || document.hidden){ setTimeout(fly,8000); return; }
+    var w=sl.getBoundingClientRect().width||380, W2=innerWidth, H2=innerHeight, y0=H2*(.42+Math.random()*.2), y1=H2*(.04+Math.random()*.1);
+    sl.animate([
+      {transform:'translate('+(-w)+'px,'+y0+'px) rotate(-8deg)',opacity:0},
+      {opacity:1,offset:.06},
+      {transform:'translate('+(W2*.45-w/2)+'px,'+((y0+y1)/2-30)+'px) rotate(-11deg)',offset:.5},
+      {opacity:1,offset:.94},
+      {transform:'translate('+(W2+20)+'px,'+y1+'px) rotate(-14deg)',opacity:0}
+    ],{duration: W2<700 ? 7500 : 11000, easing:'linear'}).onfinish=function(){ setTimeout(fly,26000+Math.random()*12000); };
+  }
+  setTimeout(fly,3500);
 })();
 </script>
 </body>
