@@ -1,0 +1,28 @@
+{
+  "appId": "ie.freshhearth.app",
+  "appName": "FreshHearth",
+  "webDir": "www",
+  "server": {
+    "url": "https://freshhearth.ie",
+    "cleartext": false,
+    "allowNavigation": ["freshhearth.ie", "www.freshhearth.ie", "*.supabase.co"]
+  },
+  "android": {
+    "backgroundColor": "#1b0f09"
+  },
+  "ios": {
+    "backgroundColor": "#1b0f09",
+    "contentInset": "always"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#1b0f09",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#1b0f09"
+    }
+  }
+}

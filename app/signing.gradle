@@ -1,0 +1,12 @@
+// Release signing for the Play Store. Used only when the keystore secrets exist in GitHub.
+android {
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword System.getenv('KS_PASS')
+            keyAlias System.getenv('KS_ALIAS')
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
