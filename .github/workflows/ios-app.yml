@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     env:
       HAS_APPLE_KEY: ${{ secrets.ASC_KEY_ID != '' }}
     defaults:
